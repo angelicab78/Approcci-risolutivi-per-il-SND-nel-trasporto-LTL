@@ -1,0 +1,4269 @@
+{
+  "metadata": {
+    "orizzonte_h": 24,
+    "tortuosita_applicata": 1.29,
+    "regole_applicate": {
+      "inbound_start": 12,
+      "outbound_windows": "-1h to +5h",
+      "linehaul_rules": "Notte 21:00-6:00 | Diurno slot fissi: [9, 12, 15, 18]"
+    }
+  },
+  "statistiche_generazione": {
+    "nodi_spazio_temporali_creati": 240,
+    "totale_archi_generati": 1032,
+    "dettaglio_archi": {
+      "viaggi_effettivi_MOVE": 792,
+      "attese_in_magazzino_HOLD": 240,
+      "viaggi_scartati_dai_filtri_SKIPPED": 2808
+    },
+    "servizi_candidati_estratti": 792,
+    "costo_medio_viaggi_euro": 620.01,
+    "viaggi_overnight": 156
+  },
+  "nodi_fisici_base": [
+    {
+      "id": "MI",
+      "nome": "Milano",
+      "tipo": "HUB",
+      "lat": 45.466647,
+      "lon": 9.1906475,
+      "handling_min": 30,
+      "apertura_h": 0,
+      "chiusura_h": 24
+    },
+    {
+      "id": "TO",
+      "nome": "Torino",
+      "tipo": "HUB",
+      "lat": 45.0677551,
+      "lon": 7.6824892,
+      "handling_min": 30,
+      "apertura_h": 0,
+      "chiusura_h": 24
+    },
+    {
+      "id": "BO",
+      "nome": "Bologna",
+      "tipo": "HUB",
+      "lat": 44.4936714,
+      "lon": 11.3430347,
+      "handling_min": 30,
+      "apertura_h": 0,
+      "chiusura_h": 24
+    },
+    {
+      "id": "VR",
+      "nome": "Verona",
+      "tipo": "HUB",
+      "lat": 45.4384958,
+      "lon": 10.9924122,
+      "handling_min": 30,
+      "apertura_h": 0,
+      "chiusura_h": 24
+    },
+    {
+      "id": "AL",
+      "nome": "Alessandria",
+      "tipo": "SPOKE",
+      "lat": 44.9133446,
+      "lon": 8.6141381,
+      "handling_min": 90,
+      "apertura_h": 8,
+      "chiusura_h": 20
+    },
+    {
+      "id": "CN",
+      "nome": "Cuneo",
+      "tipo": "SPOKE",
+      "lat": 44.389547,
+      "lon": 7.5478441,
+      "handling_min": 90,
+      "apertura_h": 8,
+      "chiusura_h": 20
+    },
+    {
+      "id": "NO",
+      "nome": "Novara",
+      "tipo": "SPOKE",
+      "lat": 45.4464522,
+      "lon": 8.6195797,
+      "handling_min": 90,
+      "apertura_h": 8,
+      "chiusura_h": 20
+    },
+    {
+      "id": "BS",
+      "nome": "Brescia",
+      "tipo": "SPOKE",
+      "lat": 45.5399384,
+      "lon": 10.2204907,
+      "handling_min": 90,
+      "apertura_h": 8,
+      "chiusura_h": 20
+    },
+    {
+      "id": "PV",
+      "nome": "Pavia",
+      "tipo": "SPOKE",
+      "lat": 45.1864115,
+      "lon": 9.1557007,
+      "handling_min": 90,
+      "apertura_h": 8,
+      "chiusura_h": 20
+    },
+    {
+      "id": "PD",
+      "nome": "Padova",
+      "tipo": "SPOKE",
+      "lat": 45.4079674,
+      "lon": 11.8858666,
+      "handling_min": 90,
+      "apertura_h": 8,
+      "chiusura_h": 20
+    },
+    {
+      "id": "VI",
+      "nome": "Vicenza",
+      "tipo": "SPOKE",
+      "lat": 45.5471917,
+      "lon": 11.5496467,
+      "handling_min": 90,
+      "apertura_h": 8,
+      "chiusura_h": 20
+    },
+    {
+      "id": "TV",
+      "nome": "Treviso",
+      "tipo": "SPOKE",
+      "lat": 45.6668894,
+      "lon": 12.2435759,
+      "handling_min": 90,
+      "apertura_h": 8,
+      "chiusura_h": 20
+    },
+    {
+      "id": "PR",
+      "nome": "Parma",
+      "tipo": "SPOKE",
+      "lat": 44.8013677,
+      "lon": 10.3280833,
+      "handling_min": 90,
+      "apertura_h": 8,
+      "chiusura_h": 20
+    },
+    {
+      "id": "FE",
+      "nome": "Ferrara",
+      "tipo": "SPOKE",
+      "lat": 44.8359858,
+      "lon": 11.6186711,
+      "handling_min": 90,
+      "apertura_h": 8,
+      "chiusura_h": 20
+    },
+    {
+      "id": "RA",
+      "nome": "Ravenna",
+      "tipo": "SPOKE",
+      "lat": 44.4177651,
+      "lon": 12.1994276,
+      "handling_min": 90,
+      "apertura_h": 8,
+      "chiusura_h": 20
+    },
+    {
+      "id": "PC",
+      "nome": "Piacenza",
+      "tipo": "SPOKE",
+      "lat": 45.0519613,
+      "lon": 9.6926721,
+      "handling_min": 90,
+      "apertura_h": 8,
+      "chiusura_h": 20
+    }
+  ],
+  "nodi_spazio_temporali": [
+    {
+      "id_te": "MI_00",
+      "city": "MI",
+      "time": 0,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_01",
+      "city": "MI",
+      "time": 1,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_02",
+      "city": "MI",
+      "time": 2,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_03",
+      "city": "MI",
+      "time": 3,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_04",
+      "city": "MI",
+      "time": 4,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_05",
+      "city": "MI",
+      "time": 5,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_06",
+      "city": "MI",
+      "time": 6,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_07",
+      "city": "MI",
+      "time": 7,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_08",
+      "city": "MI",
+      "time": 8,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_09",
+      "city": "MI",
+      "time": 9,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_10",
+      "city": "MI",
+      "time": 10,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_11",
+      "city": "MI",
+      "time": 11,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_12",
+      "city": "MI",
+      "time": 12,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_13",
+      "city": "MI",
+      "time": 13,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_14",
+      "city": "MI",
+      "time": 14,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_15",
+      "city": "MI",
+      "time": 15,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_16",
+      "city": "MI",
+      "time": 16,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_17",
+      "city": "MI",
+      "time": 17,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_18",
+      "city": "MI",
+      "time": 18,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_19",
+      "city": "MI",
+      "time": 19,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_20",
+      "city": "MI",
+      "time": 20,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_21",
+      "city": "MI",
+      "time": 21,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_22",
+      "city": "MI",
+      "time": 22,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "MI_23",
+      "city": "MI",
+      "time": 23,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_00",
+      "city": "TO",
+      "time": 0,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_01",
+      "city": "TO",
+      "time": 1,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_02",
+      "city": "TO",
+      "time": 2,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_03",
+      "city": "TO",
+      "time": 3,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_04",
+      "city": "TO",
+      "time": 4,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_05",
+      "city": "TO",
+      "time": 5,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_06",
+      "city": "TO",
+      "time": 6,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_07",
+      "city": "TO",
+      "time": 7,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_08",
+      "city": "TO",
+      "time": 8,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_09",
+      "city": "TO",
+      "time": 9,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_10",
+      "city": "TO",
+      "time": 10,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_11",
+      "city": "TO",
+      "time": 11,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_12",
+      "city": "TO",
+      "time": 12,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_13",
+      "city": "TO",
+      "time": 13,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_14",
+      "city": "TO",
+      "time": 14,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_15",
+      "city": "TO",
+      "time": 15,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_16",
+      "city": "TO",
+      "time": 16,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_17",
+      "city": "TO",
+      "time": 17,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_18",
+      "city": "TO",
+      "time": 18,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_19",
+      "city": "TO",
+      "time": 19,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_20",
+      "city": "TO",
+      "time": 20,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_21",
+      "city": "TO",
+      "time": 21,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_22",
+      "city": "TO",
+      "time": 22,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "TO_23",
+      "city": "TO",
+      "time": 23,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_00",
+      "city": "BO",
+      "time": 0,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_01",
+      "city": "BO",
+      "time": 1,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_02",
+      "city": "BO",
+      "time": 2,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_03",
+      "city": "BO",
+      "time": 3,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_04",
+      "city": "BO",
+      "time": 4,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_05",
+      "city": "BO",
+      "time": 5,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_06",
+      "city": "BO",
+      "time": 6,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_07",
+      "city": "BO",
+      "time": 7,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_08",
+      "city": "BO",
+      "time": 8,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_09",
+      "city": "BO",
+      "time": 9,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_10",
+      "city": "BO",
+      "time": 10,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_11",
+      "city": "BO",
+      "time": 11,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_12",
+      "city": "BO",
+      "time": 12,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_13",
+      "city": "BO",
+      "time": 13,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_14",
+      "city": "BO",
+      "time": 14,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_15",
+      "city": "BO",
+      "time": 15,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_16",
+      "city": "BO",
+      "time": 16,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_17",
+      "city": "BO",
+      "time": 17,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_18",
+      "city": "BO",
+      "time": 18,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_19",
+      "city": "BO",
+      "time": 19,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_20",
+      "city": "BO",
+      "time": 20,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_21",
+      "city": "BO",
+      "time": 21,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_22",
+      "city": "BO",
+      "time": 22,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "BO_23",
+      "city": "BO",
+      "time": 23,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_00",
+      "city": "VR",
+      "time": 0,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_01",
+      "city": "VR",
+      "time": 1,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_02",
+      "city": "VR",
+      "time": 2,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_03",
+      "city": "VR",
+      "time": 3,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_04",
+      "city": "VR",
+      "time": 4,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_05",
+      "city": "VR",
+      "time": 5,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_06",
+      "city": "VR",
+      "time": 6,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_07",
+      "city": "VR",
+      "time": 7,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_08",
+      "city": "VR",
+      "time": 8,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_09",
+      "city": "VR",
+      "time": 9,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_10",
+      "city": "VR",
+      "time": 10,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_11",
+      "city": "VR",
+      "time": 11,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_12",
+      "city": "VR",
+      "time": 12,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_13",
+      "city": "VR",
+      "time": 13,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_14",
+      "city": "VR",
+      "time": 14,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_15",
+      "city": "VR",
+      "time": 15,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_16",
+      "city": "VR",
+      "time": 16,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_17",
+      "city": "VR",
+      "time": 17,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_18",
+      "city": "VR",
+      "time": 18,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_19",
+      "city": "VR",
+      "time": 19,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_20",
+      "city": "VR",
+      "time": 20,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_21",
+      "city": "VR",
+      "time": 21,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_22",
+      "city": "VR",
+      "time": 22,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "VR_23",
+      "city": "VR",
+      "time": 23,
+      "type": "HUB",
+      "handling_min": 30
+    },
+    {
+      "id_te": "AL_08",
+      "city": "AL",
+      "time": 8,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "AL_09",
+      "city": "AL",
+      "time": 9,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "AL_10",
+      "city": "AL",
+      "time": 10,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "AL_11",
+      "city": "AL",
+      "time": 11,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "AL_12",
+      "city": "AL",
+      "time": 12,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "AL_13",
+      "city": "AL",
+      "time": 13,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "AL_14",
+      "city": "AL",
+      "time": 14,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "AL_15",
+      "city": "AL",
+      "time": 15,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "AL_16",
+      "city": "AL",
+      "time": 16,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "AL_17",
+      "city": "AL",
+      "time": 17,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "AL_18",
+      "city": "AL",
+      "time": 18,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "AL_19",
+      "city": "AL",
+      "time": 19,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "CN_08",
+      "city": "CN",
+      "time": 8,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "CN_09",
+      "city": "CN",
+      "time": 9,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "CN_10",
+      "city": "CN",
+      "time": 10,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "CN_11",
+      "city": "CN",
+      "time": 11,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "CN_12",
+      "city": "CN",
+      "time": 12,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "CN_13",
+      "city": "CN",
+      "time": 13,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "CN_14",
+      "city": "CN",
+      "time": 14,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "CN_15",
+      "city": "CN",
+      "time": 15,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "CN_16",
+      "city": "CN",
+      "time": 16,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "CN_17",
+      "city": "CN",
+      "time": 17,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "CN_18",
+      "city": "CN",
+      "time": 18,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "CN_19",
+      "city": "CN",
+      "time": 19,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "NO_08",
+      "city": "NO",
+      "time": 8,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "NO_09",
+      "city": "NO",
+      "time": 9,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "NO_10",
+      "city": "NO",
+      "time": 10,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "NO_11",
+      "city": "NO",
+      "time": 11,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "NO_12",
+      "city": "NO",
+      "time": 12,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "NO_13",
+      "city": "NO",
+      "time": 13,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "NO_14",
+      "city": "NO",
+      "time": 14,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "NO_15",
+      "city": "NO",
+      "time": 15,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "NO_16",
+      "city": "NO",
+      "time": 16,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "NO_17",
+      "city": "NO",
+      "time": 17,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "NO_18",
+      "city": "NO",
+      "time": 18,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "NO_19",
+      "city": "NO",
+      "time": 19,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "BS_08",
+      "city": "BS",
+      "time": 8,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "BS_09",
+      "city": "BS",
+      "time": 9,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "BS_10",
+      "city": "BS",
+      "time": 10,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "BS_11",
+      "city": "BS",
+      "time": 11,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "BS_12",
+      "city": "BS",
+      "time": 12,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "BS_13",
+      "city": "BS",
+      "time": 13,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "BS_14",
+      "city": "BS",
+      "time": 14,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "BS_15",
+      "city": "BS",
+      "time": 15,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "BS_16",
+      "city": "BS",
+      "time": 16,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "BS_17",
+      "city": "BS",
+      "time": 17,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "BS_18",
+      "city": "BS",
+      "time": 18,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "BS_19",
+      "city": "BS",
+      "time": 19,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PV_08",
+      "city": "PV",
+      "time": 8,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PV_09",
+      "city": "PV",
+      "time": 9,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PV_10",
+      "city": "PV",
+      "time": 10,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PV_11",
+      "city": "PV",
+      "time": 11,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PV_12",
+      "city": "PV",
+      "time": 12,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PV_13",
+      "city": "PV",
+      "time": 13,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PV_14",
+      "city": "PV",
+      "time": 14,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PV_15",
+      "city": "PV",
+      "time": 15,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PV_16",
+      "city": "PV",
+      "time": 16,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PV_17",
+      "city": "PV",
+      "time": 17,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PV_18",
+      "city": "PV",
+      "time": 18,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PV_19",
+      "city": "PV",
+      "time": 19,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PD_08",
+      "city": "PD",
+      "time": 8,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PD_09",
+      "city": "PD",
+      "time": 9,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PD_10",
+      "city": "PD",
+      "time": 10,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PD_11",
+      "city": "PD",
+      "time": 11,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PD_12",
+      "city": "PD",
+      "time": 12,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PD_13",
+      "city": "PD",
+      "time": 13,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PD_14",
+      "city": "PD",
+      "time": 14,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PD_15",
+      "city": "PD",
+      "time": 15,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PD_16",
+      "city": "PD",
+      "time": 16,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PD_17",
+      "city": "PD",
+      "time": 17,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PD_18",
+      "city": "PD",
+      "time": 18,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PD_19",
+      "city": "PD",
+      "time": 19,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "VI_08",
+      "city": "VI",
+      "time": 8,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "VI_09",
+      "city": "VI",
+      "time": 9,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "VI_10",
+      "city": "VI",
+      "time": 10,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "VI_11",
+      "city": "VI",
+      "time": 11,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "VI_12",
+      "city": "VI",
+      "time": 12,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "VI_13",
+      "city": "VI",
+      "time": 13,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "VI_14",
+      "city": "VI",
+      "time": 14,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "VI_15",
+      "city": "VI",
+      "time": 15,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "VI_16",
+      "city": "VI",
+      "time": 16,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "VI_17",
+      "city": "VI",
+      "time": 17,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "VI_18",
+      "city": "VI",
+      "time": 18,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "VI_19",
+      "city": "VI",
+      "time": 19,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "TV_08",
+      "city": "TV",
+      "time": 8,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "TV_09",
+      "city": "TV",
+      "time": 9,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "TV_10",
+      "city": "TV",
+      "time": 10,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "TV_11",
+      "city": "TV",
+      "time": 11,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "TV_12",
+      "city": "TV",
+      "time": 12,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "TV_13",
+      "city": "TV",
+      "time": 13,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "TV_14",
+      "city": "TV",
+      "time": 14,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "TV_15",
+      "city": "TV",
+      "time": 15,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "TV_16",
+      "city": "TV",
+      "time": 16,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "TV_17",
+      "city": "TV",
+      "time": 17,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "TV_18",
+      "city": "TV",
+      "time": 18,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "TV_19",
+      "city": "TV",
+      "time": 19,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PR_08",
+      "city": "PR",
+      "time": 8,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PR_09",
+      "city": "PR",
+      "time": 9,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PR_10",
+      "city": "PR",
+      "time": 10,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PR_11",
+      "city": "PR",
+      "time": 11,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PR_12",
+      "city": "PR",
+      "time": 12,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PR_13",
+      "city": "PR",
+      "time": 13,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PR_14",
+      "city": "PR",
+      "time": 14,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PR_15",
+      "city": "PR",
+      "time": 15,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PR_16",
+      "city": "PR",
+      "time": 16,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PR_17",
+      "city": "PR",
+      "time": 17,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PR_18",
+      "city": "PR",
+      "time": 18,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PR_19",
+      "city": "PR",
+      "time": 19,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "FE_08",
+      "city": "FE",
+      "time": 8,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "FE_09",
+      "city": "FE",
+      "time": 9,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "FE_10",
+      "city": "FE",
+      "time": 10,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "FE_11",
+      "city": "FE",
+      "time": 11,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "FE_12",
+      "city": "FE",
+      "time": 12,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "FE_13",
+      "city": "FE",
+      "time": 13,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "FE_14",
+      "city": "FE",
+      "time": 14,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "FE_15",
+      "city": "FE",
+      "time": 15,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "FE_16",
+      "city": "FE",
+      "time": 16,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "FE_17",
+      "city": "FE",
+      "time": 17,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "FE_18",
+      "city": "FE",
+      "time": 18,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "FE_19",
+      "city": "FE",
+      "time": 19,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "RA_08",
+      "city": "RA",
+      "time": 8,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "RA_09",
+      "city": "RA",
+      "time": 9,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "RA_10",
+      "city": "RA",
+      "time": 10,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "RA_11",
+      "city": "RA",
+      "time": 11,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "RA_12",
+      "city": "RA",
+      "time": 12,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "RA_13",
+      "city": "RA",
+      "time": 13,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "RA_14",
+      "city": "RA",
+      "time": 14,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "RA_15",
+      "city": "RA",
+      "time": 15,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "RA_16",
+      "city": "RA",
+      "time": 16,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "RA_17",
+      "city": "RA",
+      "time": 17,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "RA_18",
+      "city": "RA",
+      "time": 18,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "RA_19",
+      "city": "RA",
+      "time": 19,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PC_08",
+      "city": "PC",
+      "time": 8,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PC_09",
+      "city": "PC",
+      "time": 9,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PC_10",
+      "city": "PC",
+      "time": 10,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PC_11",
+      "city": "PC",
+      "time": 11,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PC_12",
+      "city": "PC",
+      "time": 12,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PC_13",
+      "city": "PC",
+      "time": 13,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PC_14",
+      "city": "PC",
+      "time": 14,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PC_15",
+      "city": "PC",
+      "time": 15,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PC_16",
+      "city": "PC",
+      "time": 16,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PC_17",
+      "city": "PC",
+      "time": 17,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PC_18",
+      "city": "PC",
+      "time": 18,
+      "type": "SPOKE",
+      "handling_min": 90
+    },
+    {
+      "id_te": "PC_19",
+      "city": "PC",
+      "time": 19,
+      "type": "SPOKE",
+      "handling_min": 90
+    }
+  ],
+  "matrice_distanze_reali": [
+    {
+      "da": "MI",
+      "a": "TO",
+      "info": {
+        "dist_km": 162.65,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "MI",
+      "a": "BO",
+      "info": {
+        "dist_km": 259.16,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "MI",
+      "a": "VR",
+      "info": {
+        "dist_km": 181.34,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "MI",
+      "a": "AL",
+      "info": {
+        "dist_km": 98.47,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "MI",
+      "a": "CN",
+      "info": {
+        "dist_km": 227.38,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "MI",
+      "a": "NO",
+      "info": {
+        "dist_km": 57.53,
+        "driving_time_h": 1,
+        "pure_drive_h": 1,
+        "stops": 0
+      }
+    },
+    {
+      "da": "MI",
+      "a": "BS",
+      "info": {
+        "dist_km": 104.07,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "MI",
+      "a": "PV",
+      "info": {
+        "dist_km": 40.35,
+        "driving_time_h": 1,
+        "pure_drive_h": 1,
+        "stops": 0
+      }
+    },
+    {
+      "da": "MI",
+      "a": "PD",
+      "info": {
+        "dist_km": 271.4,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "MI",
+      "a": "VI",
+      "info": {
+        "dist_km": 237.42,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "MI",
+      "a": "TV",
+      "info": {
+        "dist_km": 307.9,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "MI",
+      "a": "PR",
+      "info": {
+        "dist_km": 149.51,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "MI",
+      "a": "FE",
+      "info": {
+        "dist_km": 261.74,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "MI",
+      "a": "RA",
+      "info": {
+        "dist_km": 340.49,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "MI",
+      "a": "PC",
+      "info": {
+        "dist_km": 78.15,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TO",
+      "a": "MI",
+      "info": {
+        "dist_km": 162.65,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TO",
+      "a": "BO",
+      "info": {
+        "dist_km": 381.65,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TO",
+      "a": "VR",
+      "info": {
+        "dist_km": 338.41,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TO",
+      "a": "AL",
+      "info": {
+        "dist_km": 97.07,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TO",
+      "a": "CN",
+      "info": {
+        "dist_km": 98.25,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TO",
+      "a": "NO",
+      "info": {
+        "dist_km": 109.1,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TO",
+      "a": "BS",
+      "info": {
+        "dist_km": 264.85,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TO",
+      "a": "PV",
+      "info": {
+        "dist_km": 150.06,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TO",
+      "a": "PD",
+      "info": {
+        "dist_km": 427.31,
+        "driving_time_h": 8,
+        "pure_drive_h": 8,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TO",
+      "a": "VI",
+      "info": {
+        "dist_km": 396.1,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TO",
+      "a": "TV",
+      "info": {
+        "dist_km": 467.54,
+        "driving_time_h": 8,
+        "pure_drive_h": 8,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TO",
+      "a": "PR",
+      "info": {
+        "dist_km": 271.34,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TO",
+      "a": "FE",
+      "info": {
+        "dist_km": 400.92,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TO",
+      "a": "RA",
+      "info": {
+        "dist_km": 469.48,
+        "driving_time_h": 8,
+        "pure_drive_h": 8,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TO",
+      "a": "PC",
+      "info": {
+        "dist_km": 203.68,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BO",
+      "a": "MI",
+      "info": {
+        "dist_km": 259.16,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BO",
+      "a": "TO",
+      "info": {
+        "dist_km": 381.65,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BO",
+      "a": "VR",
+      "info": {
+        "dist_km": 140.12,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BO",
+      "a": "AL",
+      "info": {
+        "dist_km": 284.64,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BO",
+      "a": "CN",
+      "info": {
+        "dist_km": 388.93,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BO",
+      "a": "NO",
+      "info": {
+        "dist_km": 308.3,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BO",
+      "a": "BS",
+      "info": {
+        "dist_km": 188.36,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BO",
+      "a": "PV",
+      "info": {
+        "dist_km": 243.65,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BO",
+      "a": "PD",
+      "info": {
+        "dist_km": 142.25,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BO",
+      "a": "VI",
+      "info": {
+        "dist_km": 152.56,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BO",
+      "a": "TV",
+      "info": {
+        "dist_km": 191.41,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BO",
+      "a": "PR",
+      "info": {
+        "dist_km": 112.59,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BO",
+      "a": "FE",
+      "info": {
+        "dist_km": 56.58,
+        "driving_time_h": 1,
+        "pure_drive_h": 1,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BO",
+      "a": "RA",
+      "info": {
+        "dist_km": 88.36,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BO",
+      "a": "PC",
+      "info": {
+        "dist_km": 186.16,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VR",
+      "a": "MI",
+      "info": {
+        "dist_km": 181.34,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VR",
+      "a": "TO",
+      "info": {
+        "dist_km": 338.41,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VR",
+      "a": "BO",
+      "info": {
+        "dist_km": 140.12,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VR",
+      "a": "AL",
+      "info": {
+        "dist_km": 251.99,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VR",
+      "a": "CN",
+      "info": {
+        "dist_km": 380.84,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VR",
+      "a": "NO",
+      "info": {
+        "dist_km": 238.8,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VR",
+      "a": "BS",
+      "info": {
+        "dist_km": 78.98,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VR",
+      "a": "PV",
+      "info": {
+        "dist_km": 188.77,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VR",
+      "a": "PD",
+      "info": {
+        "dist_km": 90.06,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VR",
+      "a": "VI",
+      "info": {
+        "dist_km": 58.16,
+        "driving_time_h": 1,
+        "pure_drive_h": 1,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VR",
+      "a": "TV",
+      "info": {
+        "dist_km": 129.87,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VR",
+      "a": "PR",
+      "info": {
+        "dist_km": 113.46,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VR",
+      "a": "FE",
+      "info": {
+        "dist_km": 107.17,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VR",
+      "a": "RA",
+      "info": {
+        "dist_km": 190.95,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VR",
+      "a": "PC",
+      "info": {
+        "dist_km": 142.49,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "AL",
+      "a": "MI",
+      "info": {
+        "dist_km": 98.47,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "AL",
+      "a": "TO",
+      "info": {
+        "dist_km": 97.07,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "AL",
+      "a": "BO",
+      "info": {
+        "dist_km": 284.64,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "AL",
+      "a": "VR",
+      "info": {
+        "dist_km": 251.99,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "AL",
+      "a": "CN",
+      "info": {
+        "dist_km": 132.23,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "AL",
+      "a": "NO",
+      "info": {
+        "dist_km": 76.47,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "AL",
+      "a": "BS",
+      "info": {
+        "dist_km": 185.51,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "AL",
+      "a": "PV",
+      "info": {
+        "dist_km": 67.43,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "AL",
+      "a": "PD",
+      "info": {
+        "dist_km": 338.41,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "AL",
+      "a": "VI",
+      "info": {
+        "dist_km": 310.15,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "AL",
+      "a": "TV",
+      "info": {
+        "dist_km": 381.84,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "AL",
+      "a": "PR",
+      "info": {
+        "dist_km": 175.01,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "AL",
+      "a": "FE",
+      "info": {
+        "dist_km": 305.59,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "AL",
+      "a": "RA",
+      "info": {
+        "dist_km": 372.58,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "AL",
+      "a": "PC",
+      "info": {
+        "dist_km": 111.22,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "CN",
+      "a": "MI",
+      "info": {
+        "dist_km": 227.38,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "CN",
+      "a": "TO",
+      "info": {
+        "dist_km": 98.25,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "CN",
+      "a": "BO",
+      "info": {
+        "dist_km": 388.93,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "CN",
+      "a": "VR",
+      "info": {
+        "dist_km": 380.84,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "CN",
+      "a": "AL",
+      "info": {
+        "dist_km": 132.23,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "CN",
+      "a": "NO",
+      "info": {
+        "dist_km": 186.64,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "CN",
+      "a": "BS",
+      "info": {
+        "dist_km": 317.47,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "CN",
+      "a": "PV",
+      "info": {
+        "dist_km": 199.64,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "CN",
+      "a": "PD",
+      "info": {
+        "dist_km": 464.28,
+        "driving_time_h": 8,
+        "pure_drive_h": 8,
+        "stops": 0
+      }
+    },
+    {
+      "da": "CN",
+      "a": "VI",
+      "info": {
+        "dist_km": 438.69,
+        "driving_time_h": 8,
+        "pure_drive_h": 8,
+        "stops": 0
+      }
+    },
+    {
+      "da": "CN",
+      "a": "TV",
+      "info": {
+        "dist_km": 509.99,
+        "driving_time_h": 9,
+        "pure_drive_h": 9,
+        "stops": 0
+      }
+    },
+    {
+      "da": "CN",
+      "a": "PR",
+      "info": {
+        "dist_km": 290.04,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "CN",
+      "a": "FE",
+      "info": {
+        "dist_km": 420.54,
+        "driving_time_h": 8,
+        "pure_drive_h": 8,
+        "stops": 0
+      }
+    },
+    {
+      "da": "CN",
+      "a": "RA",
+      "info": {
+        "dist_km": 476.64,
+        "driving_time_h": 8,
+        "pure_drive_h": 8,
+        "stops": 0
+      }
+    },
+    {
+      "da": "CN",
+      "a": "PC",
+      "info": {
+        "dist_km": 238.35,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "NO",
+      "a": "MI",
+      "info": {
+        "dist_km": 57.53,
+        "driving_time_h": 1,
+        "pure_drive_h": 1,
+        "stops": 0
+      }
+    },
+    {
+      "da": "NO",
+      "a": "TO",
+      "info": {
+        "dist_km": 109.1,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "NO",
+      "a": "BO",
+      "info": {
+        "dist_km": 308.3,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "NO",
+      "a": "VR",
+      "info": {
+        "dist_km": 238.8,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "NO",
+      "a": "AL",
+      "info": {
+        "dist_km": 76.47,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "NO",
+      "a": "CN",
+      "info": {
+        "dist_km": 186.64,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "NO",
+      "a": "BS",
+      "info": {
+        "dist_km": 161.53,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "NO",
+      "a": "PV",
+      "info": {
+        "dist_km": 65.69,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "NO",
+      "a": "PD",
+      "info": {
+        "dist_km": 328.84,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "NO",
+      "a": "VI",
+      "info": {
+        "dist_km": 294.94,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "NO",
+      "a": "TV",
+      "info": {
+        "dist_km": 365.33,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "NO",
+      "a": "PR",
+      "info": {
+        "dist_km": 196.11,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "NO",
+      "a": "FE",
+      "info": {
+        "dist_km": 315.8,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "NO",
+      "a": "RA",
+      "info": {
+        "dist_km": 392.29,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "NO",
+      "a": "PC",
+      "info": {
+        "dist_km": 122.25,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BS",
+      "a": "MI",
+      "info": {
+        "dist_km": 104.07,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BS",
+      "a": "TO",
+      "info": {
+        "dist_km": 264.85,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BS",
+      "a": "BO",
+      "info": {
+        "dist_km": 188.36,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BS",
+      "a": "VR",
+      "info": {
+        "dist_km": 78.98,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BS",
+      "a": "AL",
+      "info": {
+        "dist_km": 185.51,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BS",
+      "a": "CN",
+      "info": {
+        "dist_km": 317.47,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BS",
+      "a": "NO",
+      "info": {
+        "dist_km": 161.53,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BS",
+      "a": "PV",
+      "info": {
+        "dist_km": 118.69,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BS",
+      "a": "PD",
+      "info": {
+        "dist_km": 168.58,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BS",
+      "a": "VI",
+      "info": {
+        "dist_km": 133.53,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BS",
+      "a": "TV",
+      "info": {
+        "dist_km": 203.84,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BS",
+      "a": "PR",
+      "info": {
+        "dist_km": 106.5,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BS",
+      "a": "FE",
+      "info": {
+        "dist_km": 173.71,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BS",
+      "a": "RA",
+      "info": {
+        "dist_km": 257.34,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "BS",
+      "a": "PC",
+      "info": {
+        "dist_km": 87.95,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PV",
+      "a": "MI",
+      "info": {
+        "dist_km": 40.35,
+        "driving_time_h": 1,
+        "pure_drive_h": 1,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PV",
+      "a": "TO",
+      "info": {
+        "dist_km": 150.06,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PV",
+      "a": "BO",
+      "info": {
+        "dist_km": 243.65,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PV",
+      "a": "VR",
+      "info": {
+        "dist_km": 188.77,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PV",
+      "a": "AL",
+      "info": {
+        "dist_km": 67.43,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PV",
+      "a": "CN",
+      "info": {
+        "dist_km": 199.64,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PV",
+      "a": "NO",
+      "info": {
+        "dist_km": 65.69,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PV",
+      "a": "BS",
+      "info": {
+        "dist_km": 118.69,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PV",
+      "a": "PD",
+      "info": {
+        "dist_km": 277.29,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PV",
+      "a": "VI",
+      "info": {
+        "dist_km": 246.73,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PV",
+      "a": "TV",
+      "info": {
+        "dist_km": 318.38,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PV",
+      "a": "PR",
+      "info": {
+        "dist_km": 131.12,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PV",
+      "a": "FE",
+      "info": {
+        "dist_km": 254.76,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PV",
+      "a": "RA",
+      "info": {
+        "dist_km": 328.8,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PV",
+      "a": "PC",
+      "info": {
+        "dist_km": 57.67,
+        "driving_time_h": 1,
+        "pure_drive_h": 1,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PD",
+      "a": "MI",
+      "info": {
+        "dist_km": 271.4,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PD",
+      "a": "TO",
+      "info": {
+        "dist_km": 427.31,
+        "driving_time_h": 8,
+        "pure_drive_h": 8,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PD",
+      "a": "BO",
+      "info": {
+        "dist_km": 142.25,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PD",
+      "a": "VR",
+      "info": {
+        "dist_km": 90.06,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PD",
+      "a": "AL",
+      "info": {
+        "dist_km": 338.41,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PD",
+      "a": "CN",
+      "info": {
+        "dist_km": 464.28,
+        "driving_time_h": 8,
+        "pure_drive_h": 8,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PD",
+      "a": "NO",
+      "info": {
+        "dist_km": 328.84,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PD",
+      "a": "BS",
+      "info": {
+        "dist_km": 168.58,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PD",
+      "a": "PV",
+      "info": {
+        "dist_km": 277.29,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PD",
+      "a": "VI",
+      "info": {
+        "dist_km": 39.27,
+        "driving_time_h": 1,
+        "pure_drive_h": 1,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PD",
+      "a": "TV",
+      "info": {
+        "dist_km": 51.68,
+        "driving_time_h": 1,
+        "pure_drive_h": 1,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PD",
+      "a": "PR",
+      "info": {
+        "dist_km": 180.12,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PD",
+      "a": "FE",
+      "info": {
+        "dist_km": 86.39,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PD",
+      "a": "RA",
+      "info": {
+        "dist_km": 145.56,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PD",
+      "a": "PC",
+      "info": {
+        "dist_km": 227.36,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VI",
+      "a": "MI",
+      "info": {
+        "dist_km": 237.42,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VI",
+      "a": "TO",
+      "info": {
+        "dist_km": 396.1,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VI",
+      "a": "BO",
+      "info": {
+        "dist_km": 152.56,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VI",
+      "a": "VR",
+      "info": {
+        "dist_km": 58.16,
+        "driving_time_h": 1,
+        "pure_drive_h": 1,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VI",
+      "a": "AL",
+      "info": {
+        "dist_km": 310.15,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VI",
+      "a": "CN",
+      "info": {
+        "dist_km": 438.69,
+        "driving_time_h": 8,
+        "pure_drive_h": 8,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VI",
+      "a": "NO",
+      "info": {
+        "dist_km": 294.94,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VI",
+      "a": "BS",
+      "info": {
+        "dist_km": 133.53,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VI",
+      "a": "PV",
+      "info": {
+        "dist_km": 246.73,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VI",
+      "a": "PD",
+      "info": {
+        "dist_km": 39.27,
+        "driving_time_h": 1,
+        "pure_drive_h": 1,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VI",
+      "a": "TV",
+      "info": {
+        "dist_km": 71.72,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VI",
+      "a": "PR",
+      "info": {
+        "dist_km": 163.41,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VI",
+      "a": "FE",
+      "info": {
+        "dist_km": 102.25,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VI",
+      "a": "RA",
+      "info": {
+        "dist_km": 174.91,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "VI",
+      "a": "PC",
+      "info": {
+        "dist_km": 200.37,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TV",
+      "a": "MI",
+      "info": {
+        "dist_km": 307.9,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TV",
+      "a": "TO",
+      "info": {
+        "dist_km": 467.54,
+        "driving_time_h": 8,
+        "pure_drive_h": 8,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TV",
+      "a": "BO",
+      "info": {
+        "dist_km": 191.41,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TV",
+      "a": "VR",
+      "info": {
+        "dist_km": 129.87,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TV",
+      "a": "AL",
+      "info": {
+        "dist_km": 381.84,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TV",
+      "a": "CN",
+      "info": {
+        "dist_km": 509.99,
+        "driving_time_h": 9,
+        "pure_drive_h": 9,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TV",
+      "a": "NO",
+      "info": {
+        "dist_km": 365.33,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TV",
+      "a": "BS",
+      "info": {
+        "dist_km": 203.84,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TV",
+      "a": "PV",
+      "info": {
+        "dist_km": 318.38,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TV",
+      "a": "PD",
+      "info": {
+        "dist_km": 51.68,
+        "driving_time_h": 1,
+        "pure_drive_h": 1,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TV",
+      "a": "VI",
+      "info": {
+        "dist_km": 71.72,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TV",
+      "a": "PR",
+      "info": {
+        "dist_km": 229.89,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TV",
+      "a": "FE",
+      "info": {
+        "dist_km": 134.86,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TV",
+      "a": "RA",
+      "info": {
+        "dist_km": 179.23,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "TV",
+      "a": "PC",
+      "info": {
+        "dist_km": 271.8,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PR",
+      "a": "MI",
+      "info": {
+        "dist_km": 149.51,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PR",
+      "a": "TO",
+      "info": {
+        "dist_km": 271.34,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PR",
+      "a": "BO",
+      "info": {
+        "dist_km": 112.59,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PR",
+      "a": "VR",
+      "info": {
+        "dist_km": 113.46,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PR",
+      "a": "AL",
+      "info": {
+        "dist_km": 175.01,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PR",
+      "a": "CN",
+      "info": {
+        "dist_km": 290.04,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PR",
+      "a": "NO",
+      "info": {
+        "dist_km": 196.11,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PR",
+      "a": "BS",
+      "info": {
+        "dist_km": 106.5,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PR",
+      "a": "PV",
+      "info": {
+        "dist_km": 131.12,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PR",
+      "a": "PD",
+      "info": {
+        "dist_km": 180.12,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PR",
+      "a": "VI",
+      "info": {
+        "dist_km": 163.41,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PR",
+      "a": "TV",
+      "info": {
+        "dist_km": 229.89,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PR",
+      "a": "FE",
+      "info": {
+        "dist_km": 131.41,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PR",
+      "a": "RA",
+      "info": {
+        "dist_km": 198.86,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PR",
+      "a": "PC",
+      "info": {
+        "dist_km": 73.87,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "FE",
+      "a": "MI",
+      "info": {
+        "dist_km": 261.74,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "FE",
+      "a": "TO",
+      "info": {
+        "dist_km": 400.92,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "FE",
+      "a": "BO",
+      "info": {
+        "dist_km": 56.58,
+        "driving_time_h": 1,
+        "pure_drive_h": 1,
+        "stops": 0
+      }
+    },
+    {
+      "da": "FE",
+      "a": "VR",
+      "info": {
+        "dist_km": 107.17,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "FE",
+      "a": "AL",
+      "info": {
+        "dist_km": 305.59,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "FE",
+      "a": "CN",
+      "info": {
+        "dist_km": 420.54,
+        "driving_time_h": 8,
+        "pure_drive_h": 8,
+        "stops": 0
+      }
+    },
+    {
+      "da": "FE",
+      "a": "NO",
+      "info": {
+        "dist_km": 315.8,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "FE",
+      "a": "BS",
+      "info": {
+        "dist_km": 173.71,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "FE",
+      "a": "PV",
+      "info": {
+        "dist_km": 254.76,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "FE",
+      "a": "PD",
+      "info": {
+        "dist_km": 86.39,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "FE",
+      "a": "VI",
+      "info": {
+        "dist_km": 102.25,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "FE",
+      "a": "TV",
+      "info": {
+        "dist_km": 134.86,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "FE",
+      "a": "PR",
+      "info": {
+        "dist_km": 131.41,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "FE",
+      "a": "RA",
+      "info": {
+        "dist_km": 84.34,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "FE",
+      "a": "PC",
+      "info": {
+        "dist_km": 197.98,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "RA",
+      "a": "MI",
+      "info": {
+        "dist_km": 340.49,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "RA",
+      "a": "TO",
+      "info": {
+        "dist_km": 469.48,
+        "driving_time_h": 8,
+        "pure_drive_h": 8,
+        "stops": 0
+      }
+    },
+    {
+      "da": "RA",
+      "a": "BO",
+      "info": {
+        "dist_km": 88.36,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "RA",
+      "a": "VR",
+      "info": {
+        "dist_km": 190.95,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "RA",
+      "a": "AL",
+      "info": {
+        "dist_km": 372.58,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "RA",
+      "a": "CN",
+      "info": {
+        "dist_km": 476.64,
+        "driving_time_h": 8,
+        "pure_drive_h": 8,
+        "stops": 0
+      }
+    },
+    {
+      "da": "RA",
+      "a": "NO",
+      "info": {
+        "dist_km": 392.29,
+        "driving_time_h": 7,
+        "pure_drive_h": 7,
+        "stops": 0
+      }
+    },
+    {
+      "da": "RA",
+      "a": "BS",
+      "info": {
+        "dist_km": 257.34,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "RA",
+      "a": "PV",
+      "info": {
+        "dist_km": 328.8,
+        "driving_time_h": 6,
+        "pure_drive_h": 6,
+        "stops": 0
+      }
+    },
+    {
+      "da": "RA",
+      "a": "PD",
+      "info": {
+        "dist_km": 145.56,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "RA",
+      "a": "VI",
+      "info": {
+        "dist_km": 174.91,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "RA",
+      "a": "TV",
+      "info": {
+        "dist_km": 179.23,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "RA",
+      "a": "PR",
+      "info": {
+        "dist_km": 198.86,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "RA",
+      "a": "FE",
+      "info": {
+        "dist_km": 84.34,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "RA",
+      "a": "PC",
+      "info": {
+        "dist_km": 271.13,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PC",
+      "a": "MI",
+      "info": {
+        "dist_km": 78.15,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PC",
+      "a": "TO",
+      "info": {
+        "dist_km": 203.68,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PC",
+      "a": "BO",
+      "info": {
+        "dist_km": 186.16,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PC",
+      "a": "VR",
+      "info": {
+        "dist_km": 142.49,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PC",
+      "a": "AL",
+      "info": {
+        "dist_km": 111.22,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PC",
+      "a": "CN",
+      "info": {
+        "dist_km": 238.35,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PC",
+      "a": "NO",
+      "info": {
+        "dist_km": 122.25,
+        "driving_time_h": 3,
+        "pure_drive_h": 3,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PC",
+      "a": "BS",
+      "info": {
+        "dist_km": 87.95,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PC",
+      "a": "PV",
+      "info": {
+        "dist_km": 57.67,
+        "driving_time_h": 1,
+        "pure_drive_h": 1,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PC",
+      "a": "PD",
+      "info": {
+        "dist_km": 227.36,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PC",
+      "a": "VI",
+      "info": {
+        "dist_km": 200.37,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PC",
+      "a": "TV",
+      "info": {
+        "dist_km": 271.8,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PC",
+      "a": "PR",
+      "info": {
+        "dist_km": 73.87,
+        "driving_time_h": 2,
+        "pure_drive_h": 2,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PC",
+      "a": "FE",
+      "info": {
+        "dist_km": 197.98,
+        "driving_time_h": 4,
+        "pure_drive_h": 4,
+        "stops": 0
+      }
+    },
+    {
+      "da": "PC",
+      "a": "RA",
+      "info": {
+        "dist_km": 271.13,
+        "driving_time_h": 5,
+        "pure_drive_h": 5,
+        "stops": 0
+      }
+    }
+  ]
+}

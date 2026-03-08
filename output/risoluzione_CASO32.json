@@ -1,0 +1,4727 @@
+{
+    "report_kpi_analitico": {
+        "1_Ripartizione_Dei_Costi": {
+            "costo_totale_ottimizzato_euro": 19096.03,
+            "costo_fisso_attivazione_camion_euro": 11897.88,
+            "percentuale_costo_fisso_sul_totale": 62.3,
+            "costo_variabile_e_handling_magazzino_euro": 7198.15,
+            "percentuale_costo_variabile_sul_totale": 37.7,
+            "_nota": "I costi totali calcolati in questa sezione escludono le penalit\u00e0 artificiali per ritardo inserite nella funzione obiettivo."
+        },
+        "2_Risparmio_Economico_Rispetto_A_Spedizioni_Dirette": {
+            "costo_stimato_senza_consolidamento_euro": 27285.17,
+            "percentuale_di_risparmio_generata": 30.0,
+            "_nota": "Confronto tra i costi operativi della rete e quelli in cui ogni merce viaggia su un LTL dedicato point-to-point.",
+            "_range_ideale": "Positivo. In reti complesse, ci si aspetta un valore tra il 15% e il 40%."
+        },
+        "3_Saturazione_Media_Veicoli_Load_Factor": {
+            "numero_totale_veicoli_fisici_utilizzati": 22,
+            "percentuale_media_spazio_occupato_sui_camion": 69.7,
+            "_nota": "Rapporto tra l'unita di carico dei colli movimentati e la capacit\u00e0 massima dei veicoli attivati (Erera 2013).",
+            "_range_ideale": "Tra il 75% e il 95%. Sotto il 70% indica eccesso di capacit\u00e0 o scarsa opportunit\u00e0 di consolidamento."
+        },
+        "4_Tasso_Di_Consolidamento_Merci_Per_Camion": {
+            "numero_medio_di_spedizioni_per_ogni_camion": 2.14,
+            "_nota": "Rapporto tra il numero di imbarchi totali e il numero di viaggi veicolo.",
+            "_range_ideale": "> 1.5. Pi\u00f9 il valore \u00e8 alto, maggiore \u00e8 la densit\u00e0 della rete e l'efficienza degli Hub."
+        },
+        "5_Fattore_Di_Tortuosita_Allungamento_Percorso": {
+            "moltiplicatore_distanza_rispetto_a_linea_d_aria": 1.07,
+            "_nota": "Misura di quanto il routing in rete allunga il viaggio fisico rispetto al percorso lineare diretto.",
+            "_range_ideale": "Tra 1.0 e 1.4. Valori superiori a 1.5 indicano inefficienze topologiche marcate."
+        },
+        "6_Tasso_Di_Trasbordo_Nei_Magazzini_Hub": {
+            "numero_medio_di_scali_intermedi_per_spedizione": 0.47,
+            "percentuale_distribuzione_topologica": {
+                "percentuale_viaggi_diretti_zero_scali": 53.0,
+                "percentuale_viaggi_con_un_solo_scalo": 47.0,
+                "percentuale_viaggi_con_due_scali": 0.0
+            },
+            "_nota": "Frequenza con cui le merci subiscono operazioni di carico/scarico nei terminal intermedi."
+        },
+        "7_Incidenza_Viaggi_A_Vuoto_Empty_Repositioning": {
+            "percentuale_viaggi_a_vuoto": 0.0,
+            "nota_esplicativa": "Siamo nel Modello senza vincoli di flow-conservation. Il valore reale verr\u00e0 calcolato nella Fase 4."
+        },
+        "8_Rispetto_Dei_Tempi_E_Performance_Algoritmo": {
+            "numero_spedizioni_in_ritardo_sulla_due_date": 0,
+            "tempo_di_risoluzione_gurobi_in_secondi": 3.485,
+            "distanza_percentuale_dalla_soluzione_teorica_perfetta": 0.0
+        }
+    },
+    "servizi_camion_attivati": [
+        {
+            "id_del_servizio": "S_0008_MIRA",
+            "citta_di_partenza": "MI",
+            "citta_di_arrivo": "RA",
+            "orario_di_partenza": 1,
+            "orario_di_arrivo": 8,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 810.74
+        },
+        {
+            "id_del_servizio": "S_0012_MIPD",
+            "citta_di_partenza": "MI",
+            "citta_di_arrivo": "PD",
+            "orario_di_partenza": 2,
+            "orario_di_arrivo": 8,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 707.1
+        },
+        {
+            "id_del_servizio": "S_0014_MIFE",
+            "citta_di_partenza": "MI",
+            "citta_di_arrivo": "FE",
+            "orario_di_partenza": 2,
+            "orario_di_arrivo": 8,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 692.61
+        },
+        {
+            "id_del_servizio": "S_0032_MIPR",
+            "citta_di_partenza": "MI",
+            "citta_di_arrivo": "PR",
+            "orario_di_partenza": 4,
+            "orario_di_arrivo": 8,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 524.26
+        },
+        {
+            "id_del_servizio": "S_0038_MIAL",
+            "citta_di_partenza": "MI",
+            "citta_di_arrivo": "AL",
+            "orario_di_partenza": 5,
+            "orario_di_arrivo": 8,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 447.7
+        },
+        {
+            "id_del_servizio": "S_0040_MIBS",
+            "citta_di_partenza": "MI",
+            "citta_di_arrivo": "BS",
+            "orario_di_partenza": 5,
+            "orario_di_arrivo": 8,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 456.11
+        },
+        {
+            "id_del_servizio": "S_0047_MIPC",
+            "citta_di_partenza": "MI",
+            "citta_di_arrivo": "PC",
+            "orario_di_partenza": 5,
+            "orario_di_arrivo": 8,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 417.23
+        },
+        {
+            "id_del_servizio": "S_0053_MINO",
+            "citta_di_partenza": "MI",
+            "citta_di_arrivo": "NO",
+            "orario_di_partenza": 6,
+            "orario_di_arrivo": 8,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 386.3
+        },
+        {
+            "id_del_servizio": "S_0055_MIPV",
+            "citta_di_partenza": "MI",
+            "citta_di_arrivo": "PV",
+            "orario_di_partenza": 6,
+            "orario_di_arrivo": 8,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 360.52
+        },
+        {
+            "id_del_servizio": "S_0087_MIVR",
+            "citta_di_partenza": "MI",
+            "citta_di_arrivo": "VR",
+            "orario_di_partenza": 12,
+            "orario_di_arrivo": 17,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 572.01
+        },
+        {
+            "id_del_servizio": "S_0091_MITO",
+            "citta_di_partenza": "MI",
+            "citta_di_arrivo": "TO",
+            "orario_di_partenza": 18,
+            "orario_di_arrivo": 22,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 543.98
+        },
+        {
+            "id_del_servizio": "S_0092_MIBO",
+            "citta_di_partenza": "MI",
+            "citta_di_arrivo": "BO",
+            "orario_di_partenza": 18,
+            "orario_di_arrivo": 0,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 688.74
+        },
+        {
+            "id_del_servizio": "S_0152_TOAL",
+            "citta_di_partenza": "TO",
+            "citta_di_arrivo": "AL",
+            "orario_di_partenza": 5,
+            "orario_di_arrivo": 8,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 445.61
+        },
+        {
+            "id_del_servizio": "S_0153_TOCN",
+            "citta_di_partenza": "TO",
+            "citta_di_arrivo": "CN",
+            "orario_di_partenza": 5,
+            "orario_di_arrivo": 8,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 447.38
+        },
+        {
+            "id_del_servizio": "S_0184_TOMI",
+            "citta_di_partenza": "TO",
+            "citta_di_arrivo": "MI",
+            "orario_di_partenza": 12,
+            "orario_di_arrivo": 16,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 543.98
+        },
+        {
+            "id_del_servizio": "S_0186_TOVR",
+            "citta_di_partenza": "TO",
+            "citta_di_arrivo": "VR",
+            "orario_di_partenza": 12,
+            "orario_di_arrivo": 19,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 807.62
+        },
+        {
+            "id_del_servizio": "S_0190_TOMI",
+            "citta_di_partenza": "TO",
+            "citta_di_arrivo": "MI",
+            "orario_di_partenza": 18,
+            "orario_di_arrivo": 22,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 543.98
+        },
+        {
+            "id_del_servizio": "S_0193_TOMI",
+            "citta_di_partenza": "TO",
+            "citta_di_arrivo": "MI",
+            "orario_di_partenza": 21,
+            "orario_di_arrivo": 1,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 543.98
+        },
+        {
+            "id_del_servizio": "S_0289_BOMI",
+            "citta_di_partenza": "BO",
+            "citta_di_arrivo": "MI",
+            "orario_di_partenza": 12,
+            "orario_di_arrivo": 18,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 688.74
+        },
+        {
+            "id_del_servizio": "S_0335_VRTV",
+            "citta_di_partenza": "VR",
+            "citta_di_arrivo": "TV",
+            "orario_di_partenza": 4,
+            "orario_di_arrivo": 8,
+            "numero_camion_assegnati": 1,
+            "costo_totale_di_questa_tratta": 494.81
+        },
+        {
+            "id_del_servizio": "S_0359_VRVI",
+            "citta_di_partenza": "VR",
+            "citta_di_arrivo": "VI",
+            "orario_di_partenza": 6,
+            "orario_di_arrivo": 8,
+            "numero_camion_assegnati": 2,
+            "costo_totale_di_questa_tratta": 774.48
+        }
+    ],
+    "merci_instradate_percorsi_scelti": [
+        {
+            "id_della_merce": "K_001",
+            "quantita_in_pallet": 6,
+            "tipo_di_topologia": "MI-TO",
+            "costo_handling_totale_euro": 61.8,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "MI_12",
+                "TO_22"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "MI_12",
+                    "target": "MI_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_13",
+                    "target": "MI_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_14",
+                    "target": "MI_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_15",
+                    "target": "MI_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_16",
+                    "target": "MI_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_17",
+                    "target": "MI_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_18",
+                    "target": "TO_22",
+                    "cost": 435.18,
+                    "true_cost": 543.98,
+                    "travel_time": 4,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "TO",
+                    "km": 162.65,
+                    "pure_drive": 3
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_002",
+            "quantita_in_pallet": 13,
+            "tipo_di_topologia": "MI-BO",
+            "costo_handling_totale_euro": 133.9,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "MI_12",
+                "BO_00"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "MI_12",
+                    "target": "MI_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_13",
+                    "target": "MI_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_14",
+                    "target": "MI_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_15",
+                    "target": "MI_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_16",
+                    "target": "MI_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_17",
+                    "target": "MI_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_18",
+                    "target": "BO_00",
+                    "cost": 550.99,
+                    "true_cost": 688.74,
+                    "travel_time": 6,
+                    "day_change": 1,
+                    "origin": "MI",
+                    "destination": "BO",
+                    "km": 259.16,
+                    "pure_drive": 5
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_003",
+            "quantita_in_pallet": 7,
+            "tipo_di_topologia": "MI-VR",
+            "costo_handling_totale_euro": 70.0,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "MI_12",
+                "VR_17"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "MOVE",
+                    "source": "MI_12",
+                    "target": "VR_17",
+                    "cost": 457.61,
+                    "true_cost": 572.01,
+                    "travel_time": 5,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "VR",
+                    "km": 181.34,
+                    "pure_drive": 4
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_004",
+            "quantita_in_pallet": 18,
+            "tipo_di_topologia": "MI-AL",
+            "costo_handling_totale_euro": 375.3,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "MI_12",
+                "AL_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "MI_12",
+                    "target": "MI_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_13",
+                    "target": "MI_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_14",
+                    "target": "MI_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_15",
+                    "target": "MI_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_16",
+                    "target": "MI_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_17",
+                    "target": "MI_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_18",
+                    "target": "MI_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_19",
+                    "target": "MI_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_20",
+                    "target": "MI_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_21",
+                    "target": "MI_22",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_22",
+                    "target": "MI_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_23",
+                    "target": "MI_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_00",
+                    "target": "MI_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_01",
+                    "target": "MI_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_02",
+                    "target": "MI_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_03",
+                    "target": "MI_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_04",
+                    "target": "MI_05",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_05",
+                    "target": "AL_08",
+                    "cost": 447.7,
+                    "true_cost": 447.7,
+                    "travel_time": 3,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "AL",
+                    "km": 98.47,
+                    "pure_drive": 2
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_005",
+            "quantita_in_pallet": 13,
+            "tipo_di_topologia": "MI-TO-CN",
+            "costo_handling_totale_euro": 333.45,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "MI_12",
+                "TO_22",
+                "CN_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "MI_12",
+                    "target": "MI_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_13",
+                    "target": "MI_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_14",
+                    "target": "MI_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_15",
+                    "target": "MI_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_16",
+                    "target": "MI_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_17",
+                    "target": "MI_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_18",
+                    "target": "TO_22",
+                    "cost": 435.18,
+                    "true_cost": 543.98,
+                    "travel_time": 4,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "TO",
+                    "km": 162.65,
+                    "pure_drive": 3
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_22",
+                    "target": "TO_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_23",
+                    "target": "TO_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_00",
+                    "target": "TO_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_01",
+                    "target": "TO_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_02",
+                    "target": "TO_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_03",
+                    "target": "TO_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_04",
+                    "target": "TO_05",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "TO_05",
+                    "target": "CN_08",
+                    "cost": 447.38,
+                    "true_cost": 447.38,
+                    "travel_time": 3,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "CN",
+                    "km": 98.25,
+                    "pure_drive": 2
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_006",
+            "quantita_in_pallet": 8,
+            "tipo_di_topologia": "MI-NO",
+            "costo_handling_totale_euro": 167.2,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "MI_12",
+                "NO_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "MI_12",
+                    "target": "MI_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_13",
+                    "target": "MI_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_14",
+                    "target": "MI_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_15",
+                    "target": "MI_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_16",
+                    "target": "MI_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_17",
+                    "target": "MI_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_18",
+                    "target": "MI_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_19",
+                    "target": "MI_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_20",
+                    "target": "MI_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_21",
+                    "target": "MI_22",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_22",
+                    "target": "MI_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_23",
+                    "target": "MI_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_00",
+                    "target": "MI_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_01",
+                    "target": "MI_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_02",
+                    "target": "MI_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_03",
+                    "target": "MI_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_04",
+                    "target": "MI_05",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_05",
+                    "target": "MI_06",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_06",
+                    "target": "NO_08",
+                    "cost": 386.3,
+                    "true_cost": 386.3,
+                    "travel_time": 2,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "NO",
+                    "km": 57.53,
+                    "pure_drive": 1
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_007",
+            "quantita_in_pallet": 6,
+            "tipo_di_topologia": "MI-BS",
+            "costo_handling_totale_euro": 125.1,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "MI_12",
+                "BS_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "MI_12",
+                    "target": "MI_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_13",
+                    "target": "MI_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_14",
+                    "target": "MI_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_15",
+                    "target": "MI_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_16",
+                    "target": "MI_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_17",
+                    "target": "MI_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_18",
+                    "target": "MI_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_19",
+                    "target": "MI_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_20",
+                    "target": "MI_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_21",
+                    "target": "MI_22",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_22",
+                    "target": "MI_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_23",
+                    "target": "MI_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_00",
+                    "target": "MI_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_01",
+                    "target": "MI_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_02",
+                    "target": "MI_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_03",
+                    "target": "MI_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_04",
+                    "target": "MI_05",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_05",
+                    "target": "BS_08",
+                    "cost": 456.11,
+                    "true_cost": 456.11,
+                    "travel_time": 3,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "BS",
+                    "km": 104.07,
+                    "pure_drive": 2
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_008",
+            "quantita_in_pallet": 17,
+            "tipo_di_topologia": "MI-PV",
+            "costo_handling_totale_euro": 355.3,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "MI_12",
+                "PV_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "MI_12",
+                    "target": "MI_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_13",
+                    "target": "MI_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_14",
+                    "target": "MI_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_15",
+                    "target": "MI_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_16",
+                    "target": "MI_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_17",
+                    "target": "MI_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_18",
+                    "target": "MI_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_19",
+                    "target": "MI_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_20",
+                    "target": "MI_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_21",
+                    "target": "MI_22",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_22",
+                    "target": "MI_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_23",
+                    "target": "MI_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_00",
+                    "target": "MI_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_01",
+                    "target": "MI_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_02",
+                    "target": "MI_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_03",
+                    "target": "MI_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_04",
+                    "target": "MI_05",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_05",
+                    "target": "MI_06",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_06",
+                    "target": "PV_08",
+                    "cost": 360.52,
+                    "true_cost": 360.52,
+                    "travel_time": 2,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "PV",
+                    "km": 40.35,
+                    "pure_drive": 1
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_009",
+            "quantita_in_pallet": 15,
+            "tipo_di_topologia": "MI-PD",
+            "costo_handling_totale_euro": 310.5,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "MI_12",
+                "PD_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "MI_12",
+                    "target": "MI_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_13",
+                    "target": "MI_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_14",
+                    "target": "MI_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_15",
+                    "target": "MI_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_16",
+                    "target": "MI_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_17",
+                    "target": "MI_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_18",
+                    "target": "MI_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_19",
+                    "target": "MI_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_20",
+                    "target": "MI_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_21",
+                    "target": "MI_22",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_22",
+                    "target": "MI_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_23",
+                    "target": "MI_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_00",
+                    "target": "MI_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_01",
+                    "target": "MI_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_02",
+                    "target": "PD_08",
+                    "cost": 707.1,
+                    "true_cost": 707.1,
+                    "travel_time": 6,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "PD",
+                    "km": 271.4,
+                    "pure_drive": 5
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_010",
+            "quantita_in_pallet": 15,
+            "tipo_di_topologia": "MI-VR-VI",
+            "costo_handling_totale_euro": 384.75,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "MI_12",
+                "VR_17",
+                "VI_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "MOVE",
+                    "source": "MI_12",
+                    "target": "VR_17",
+                    "cost": 457.61,
+                    "true_cost": 572.01,
+                    "travel_time": 5,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "VR",
+                    "km": 181.34,
+                    "pure_drive": 4
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_17",
+                    "target": "VR_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_18",
+                    "target": "VR_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_19",
+                    "target": "VR_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_20",
+                    "target": "VR_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_21",
+                    "target": "VR_22",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_22",
+                    "target": "VR_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_23",
+                    "target": "VR_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_00",
+                    "target": "VR_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_01",
+                    "target": "VR_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_02",
+                    "target": "VR_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_03",
+                    "target": "VR_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_04",
+                    "target": "VR_05",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_05",
+                    "target": "VR_06",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "VR_06",
+                    "target": "VI_08",
+                    "cost": 387.24,
+                    "true_cost": 387.24,
+                    "travel_time": 2,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VI",
+                    "km": 58.16,
+                    "pure_drive": 1
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_011",
+            "quantita_in_pallet": 6,
+            "tipo_di_topologia": "MI-VR-TV",
+            "costo_handling_totale_euro": 153.3,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "MI_12",
+                "VR_17",
+                "TV_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "MOVE",
+                    "source": "MI_12",
+                    "target": "VR_17",
+                    "cost": 457.61,
+                    "true_cost": 572.01,
+                    "travel_time": 5,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "VR",
+                    "km": 181.34,
+                    "pure_drive": 4
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_17",
+                    "target": "VR_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_18",
+                    "target": "VR_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_19",
+                    "target": "VR_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_20",
+                    "target": "VR_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_21",
+                    "target": "VR_22",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_22",
+                    "target": "VR_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_23",
+                    "target": "VR_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_00",
+                    "target": "VR_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_01",
+                    "target": "VR_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_02",
+                    "target": "VR_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_03",
+                    "target": "VR_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "VR_04",
+                    "target": "TV_08",
+                    "cost": 494.81,
+                    "true_cost": 494.81,
+                    "travel_time": 4,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "TV",
+                    "km": 129.87,
+                    "pure_drive": 3
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_012",
+            "quantita_in_pallet": 10,
+            "tipo_di_topologia": "MI-PR",
+            "costo_handling_totale_euro": 208.0,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "MI_12",
+                "PR_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "MI_12",
+                    "target": "MI_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_13",
+                    "target": "MI_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_14",
+                    "target": "MI_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_15",
+                    "target": "MI_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_16",
+                    "target": "MI_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_17",
+                    "target": "MI_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_18",
+                    "target": "MI_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_19",
+                    "target": "MI_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_20",
+                    "target": "MI_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_21",
+                    "target": "MI_22",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_22",
+                    "target": "MI_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_23",
+                    "target": "MI_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_00",
+                    "target": "MI_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_01",
+                    "target": "MI_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_02",
+                    "target": "MI_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_03",
+                    "target": "MI_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_04",
+                    "target": "PR_08",
+                    "cost": 524.26,
+                    "true_cost": 524.26,
+                    "travel_time": 4,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "PR",
+                    "km": 149.51,
+                    "pure_drive": 3
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_013",
+            "quantita_in_pallet": 9,
+            "tipo_di_topologia": "MI-FE",
+            "costo_handling_totale_euro": 186.3,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "MI_12",
+                "FE_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "MI_12",
+                    "target": "MI_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_13",
+                    "target": "MI_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_14",
+                    "target": "MI_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_15",
+                    "target": "MI_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_16",
+                    "target": "MI_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_17",
+                    "target": "MI_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_18",
+                    "target": "MI_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_19",
+                    "target": "MI_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_20",
+                    "target": "MI_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_21",
+                    "target": "MI_22",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_22",
+                    "target": "MI_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_23",
+                    "target": "MI_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_00",
+                    "target": "MI_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_01",
+                    "target": "MI_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_02",
+                    "target": "FE_08",
+                    "cost": 692.61,
+                    "true_cost": 692.61,
+                    "travel_time": 6,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "FE",
+                    "km": 261.74,
+                    "pure_drive": 5
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_014",
+            "quantita_in_pallet": 15,
+            "tipo_di_topologia": "MI-RA",
+            "costo_handling_totale_euro": 309.75,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "MI_12",
+                "RA_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "MI_12",
+                    "target": "MI_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_13",
+                    "target": "MI_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_14",
+                    "target": "MI_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_15",
+                    "target": "MI_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_16",
+                    "target": "MI_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_17",
+                    "target": "MI_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_18",
+                    "target": "MI_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_19",
+                    "target": "MI_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_20",
+                    "target": "MI_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_21",
+                    "target": "MI_22",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_22",
+                    "target": "MI_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_23",
+                    "target": "MI_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_00",
+                    "target": "MI_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_01",
+                    "target": "RA_08",
+                    "cost": 810.74,
+                    "true_cost": 810.74,
+                    "travel_time": 7,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "RA",
+                    "km": 340.49,
+                    "pure_drive": 6
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_015",
+            "quantita_in_pallet": 15,
+            "tipo_di_topologia": "MI-PC",
+            "costo_handling_totale_euro": 312.75,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "MI_12",
+                "PC_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "MI_12",
+                    "target": "MI_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_13",
+                    "target": "MI_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_14",
+                    "target": "MI_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_15",
+                    "target": "MI_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_16",
+                    "target": "MI_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_17",
+                    "target": "MI_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_18",
+                    "target": "MI_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_19",
+                    "target": "MI_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_20",
+                    "target": "MI_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_21",
+                    "target": "MI_22",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_22",
+                    "target": "MI_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_23",
+                    "target": "MI_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_00",
+                    "target": "MI_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_01",
+                    "target": "MI_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_02",
+                    "target": "MI_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_03",
+                    "target": "MI_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_04",
+                    "target": "MI_05",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_05",
+                    "target": "PC_08",
+                    "cost": 417.23,
+                    "true_cost": 417.23,
+                    "travel_time": 3,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "PC",
+                    "km": 78.15,
+                    "pure_drive": 2
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_016",
+            "quantita_in_pallet": 12,
+            "tipo_di_topologia": "TO-MI",
+            "costo_handling_totale_euro": 120.0,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "TO_12",
+                "MI_16"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "MOVE",
+                    "source": "TO_12",
+                    "target": "MI_16",
+                    "cost": 435.18,
+                    "true_cost": 543.98,
+                    "travel_time": 4,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "MI",
+                    "km": 162.65,
+                    "pure_drive": 3
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_017",
+            "quantita_in_pallet": 10,
+            "tipo_di_topologia": "TO-MI-BO",
+            "costo_handling_totale_euro": 151.0,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "TO_12",
+                "MI_16",
+                "BO_00"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "MOVE",
+                    "source": "TO_12",
+                    "target": "MI_16",
+                    "cost": 435.18,
+                    "true_cost": 543.98,
+                    "travel_time": 4,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "MI",
+                    "km": 162.65,
+                    "pure_drive": 3
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_16",
+                    "target": "MI_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_17",
+                    "target": "MI_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_18",
+                    "target": "BO_00",
+                    "cost": 550.99,
+                    "true_cost": 688.74,
+                    "travel_time": 6,
+                    "day_change": 1,
+                    "origin": "MI",
+                    "destination": "BO",
+                    "km": 259.16,
+                    "pure_drive": 5
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_018",
+            "quantita_in_pallet": 5,
+            "tipo_di_topologia": "TO-VR",
+            "costo_handling_totale_euro": 50.0,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "TO_12",
+                "VR_19"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "MOVE",
+                    "source": "TO_12",
+                    "target": "VR_19",
+                    "cost": 646.09,
+                    "true_cost": 807.62,
+                    "travel_time": 7,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "VR",
+                    "km": 338.41,
+                    "pure_drive": 6
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_019",
+            "quantita_in_pallet": 18,
+            "tipo_di_topologia": "TO-AL",
+            "costo_handling_totale_euro": 375.3,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "TO_12",
+                "AL_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "TO_12",
+                    "target": "TO_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_13",
+                    "target": "TO_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_14",
+                    "target": "TO_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_15",
+                    "target": "TO_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_16",
+                    "target": "TO_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_17",
+                    "target": "TO_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_18",
+                    "target": "TO_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_19",
+                    "target": "TO_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_20",
+                    "target": "TO_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_21",
+                    "target": "TO_22",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_22",
+                    "target": "TO_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_23",
+                    "target": "TO_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_00",
+                    "target": "TO_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_01",
+                    "target": "TO_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_02",
+                    "target": "TO_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_03",
+                    "target": "TO_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_04",
+                    "target": "TO_05",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "TO_05",
+                    "target": "AL_08",
+                    "cost": 445.61,
+                    "true_cost": 445.61,
+                    "travel_time": 3,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "AL",
+                    "km": 97.07,
+                    "pure_drive": 2
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_020",
+            "quantita_in_pallet": 7,
+            "tipo_di_topologia": "TO-CN",
+            "costo_handling_totale_euro": 145.95,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "TO_12",
+                "CN_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "TO_12",
+                    "target": "TO_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_13",
+                    "target": "TO_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_14",
+                    "target": "TO_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_15",
+                    "target": "TO_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_16",
+                    "target": "TO_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_17",
+                    "target": "TO_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_18",
+                    "target": "TO_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_19",
+                    "target": "TO_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_20",
+                    "target": "TO_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_21",
+                    "target": "TO_22",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_22",
+                    "target": "TO_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_23",
+                    "target": "TO_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_00",
+                    "target": "TO_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_01",
+                    "target": "TO_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_02",
+                    "target": "TO_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_03",
+                    "target": "TO_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_04",
+                    "target": "TO_05",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "TO_05",
+                    "target": "CN_08",
+                    "cost": 447.38,
+                    "true_cost": 447.38,
+                    "travel_time": 3,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "CN",
+                    "km": 98.25,
+                    "pure_drive": 2
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_021",
+            "quantita_in_pallet": 17,
+            "tipo_di_topologia": "TO-MI-NO",
+            "costo_handling_totale_euro": 436.9,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "TO_12",
+                "MI_22",
+                "NO_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "TO_12",
+                    "target": "TO_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_13",
+                    "target": "TO_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_14",
+                    "target": "TO_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_15",
+                    "target": "TO_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_16",
+                    "target": "TO_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_17",
+                    "target": "TO_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "TO_18",
+                    "target": "MI_22",
+                    "cost": 435.18,
+                    "true_cost": 543.98,
+                    "travel_time": 4,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "MI",
+                    "km": 162.65,
+                    "pure_drive": 3
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_22",
+                    "target": "MI_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_23",
+                    "target": "MI_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_00",
+                    "target": "MI_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_01",
+                    "target": "MI_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_02",
+                    "target": "MI_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_03",
+                    "target": "MI_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_04",
+                    "target": "MI_05",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_05",
+                    "target": "MI_06",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_06",
+                    "target": "NO_08",
+                    "cost": 386.3,
+                    "true_cost": 386.3,
+                    "travel_time": 2,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "NO",
+                    "km": 57.53,
+                    "pure_drive": 1
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_022",
+            "quantita_in_pallet": 7,
+            "tipo_di_topologia": "TO-MI-BS",
+            "costo_handling_totale_euro": 179.55,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "TO_12",
+                "MI_22",
+                "BS_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "TO_12",
+                    "target": "TO_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_13",
+                    "target": "TO_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_14",
+                    "target": "TO_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_15",
+                    "target": "TO_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_16",
+                    "target": "TO_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_17",
+                    "target": "TO_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "TO_18",
+                    "target": "MI_22",
+                    "cost": 435.18,
+                    "true_cost": 543.98,
+                    "travel_time": 4,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "MI",
+                    "km": 162.65,
+                    "pure_drive": 3
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_22",
+                    "target": "MI_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_23",
+                    "target": "MI_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_00",
+                    "target": "MI_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_01",
+                    "target": "MI_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_02",
+                    "target": "MI_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_03",
+                    "target": "MI_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_04",
+                    "target": "MI_05",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_05",
+                    "target": "BS_08",
+                    "cost": 456.11,
+                    "true_cost": 456.11,
+                    "travel_time": 3,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "BS",
+                    "km": 104.07,
+                    "pure_drive": 2
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_023",
+            "quantita_in_pallet": 5,
+            "tipo_di_topologia": "TO-MI-PV",
+            "costo_handling_totale_euro": 128.5,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "TO_12",
+                "MI_01",
+                "PV_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "TO_12",
+                    "target": "TO_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_13",
+                    "target": "TO_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_14",
+                    "target": "TO_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_15",
+                    "target": "TO_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_16",
+                    "target": "TO_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_17",
+                    "target": "TO_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_18",
+                    "target": "TO_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_19",
+                    "target": "TO_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_20",
+                    "target": "TO_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "TO_21",
+                    "target": "MI_01",
+                    "cost": 435.18,
+                    "true_cost": 543.98,
+                    "travel_time": 4,
+                    "day_change": 1,
+                    "origin": "TO",
+                    "destination": "MI",
+                    "km": 162.65,
+                    "pure_drive": 3
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_01",
+                    "target": "MI_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_02",
+                    "target": "MI_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_03",
+                    "target": "MI_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_04",
+                    "target": "MI_05",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_05",
+                    "target": "MI_06",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_06",
+                    "target": "PV_08",
+                    "cost": 360.52,
+                    "true_cost": 360.52,
+                    "travel_time": 2,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "PV",
+                    "km": 40.35,
+                    "pure_drive": 1
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_024",
+            "quantita_in_pallet": 15,
+            "tipo_di_topologia": "TO-MI-PD",
+            "costo_handling_totale_euro": 382.5,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "TO_12",
+                "MI_01",
+                "PD_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "TO_12",
+                    "target": "TO_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_13",
+                    "target": "TO_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_14",
+                    "target": "TO_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_15",
+                    "target": "TO_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_16",
+                    "target": "TO_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_17",
+                    "target": "TO_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_18",
+                    "target": "TO_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_19",
+                    "target": "TO_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_20",
+                    "target": "TO_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "TO_21",
+                    "target": "MI_01",
+                    "cost": 435.18,
+                    "true_cost": 543.98,
+                    "travel_time": 4,
+                    "day_change": 1,
+                    "origin": "TO",
+                    "destination": "MI",
+                    "km": 162.65,
+                    "pure_drive": 3
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_01",
+                    "target": "MI_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_02",
+                    "target": "PD_08",
+                    "cost": 707.1,
+                    "true_cost": 707.1,
+                    "travel_time": 6,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "PD",
+                    "km": 271.4,
+                    "pure_drive": 5
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_025",
+            "quantita_in_pallet": 19,
+            "tipo_di_topologia": "TO-VR-VI",
+            "costo_handling_totale_euro": 485.45,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "TO_12",
+                "VR_19",
+                "VI_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "MOVE",
+                    "source": "TO_12",
+                    "target": "VR_19",
+                    "cost": 646.09,
+                    "true_cost": 807.62,
+                    "travel_time": 7,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "VR",
+                    "km": 338.41,
+                    "pure_drive": 6
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_19",
+                    "target": "VR_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_20",
+                    "target": "VR_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_21",
+                    "target": "VR_22",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_22",
+                    "target": "VR_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_23",
+                    "target": "VR_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_00",
+                    "target": "VR_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_01",
+                    "target": "VR_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_02",
+                    "target": "VR_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_03",
+                    "target": "VR_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_04",
+                    "target": "VR_05",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_05",
+                    "target": "VR_06",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "VR_06",
+                    "target": "VI_08",
+                    "cost": 387.24,
+                    "true_cost": 387.24,
+                    "travel_time": 2,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VI",
+                    "km": 58.16,
+                    "pure_drive": 1
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_026",
+            "quantita_in_pallet": 8,
+            "tipo_di_topologia": "TO-VR-TV",
+            "costo_handling_totale_euro": 203.6,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "TO_12",
+                "VR_19",
+                "TV_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "MOVE",
+                    "source": "TO_12",
+                    "target": "VR_19",
+                    "cost": 646.09,
+                    "true_cost": 807.62,
+                    "travel_time": 7,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "VR",
+                    "km": 338.41,
+                    "pure_drive": 6
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_19",
+                    "target": "VR_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_20",
+                    "target": "VR_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_21",
+                    "target": "VR_22",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_22",
+                    "target": "VR_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_23",
+                    "target": "VR_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_00",
+                    "target": "VR_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_01",
+                    "target": "VR_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_02",
+                    "target": "VR_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "VR_03",
+                    "target": "VR_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "VR"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "VR_04",
+                    "target": "TV_08",
+                    "cost": 494.81,
+                    "true_cost": 494.81,
+                    "travel_time": 4,
+                    "day_change": 0,
+                    "origin": "VR",
+                    "destination": "TV",
+                    "km": 129.87,
+                    "pure_drive": 3
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_027",
+            "quantita_in_pallet": 6,
+            "tipo_di_topologia": "TO-MI-PR",
+            "costo_handling_totale_euro": 153.6,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "TO_12",
+                "MI_01",
+                "PR_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "TO_12",
+                    "target": "TO_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_13",
+                    "target": "TO_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_14",
+                    "target": "TO_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_15",
+                    "target": "TO_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_16",
+                    "target": "TO_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_17",
+                    "target": "TO_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_18",
+                    "target": "TO_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_19",
+                    "target": "TO_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_20",
+                    "target": "TO_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "TO_21",
+                    "target": "MI_01",
+                    "cost": 435.18,
+                    "true_cost": 543.98,
+                    "travel_time": 4,
+                    "day_change": 1,
+                    "origin": "TO",
+                    "destination": "MI",
+                    "km": 162.65,
+                    "pure_drive": 3
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_01",
+                    "target": "MI_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_02",
+                    "target": "MI_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_03",
+                    "target": "MI_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_04",
+                    "target": "PR_08",
+                    "cost": 524.26,
+                    "true_cost": 524.26,
+                    "travel_time": 4,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "PR",
+                    "km": 149.51,
+                    "pure_drive": 3
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_028",
+            "quantita_in_pallet": 7,
+            "tipo_di_topologia": "TO-MI-FE",
+            "costo_handling_totale_euro": 178.5,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "TO_12",
+                "MI_01",
+                "FE_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "TO_12",
+                    "target": "TO_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_13",
+                    "target": "TO_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_14",
+                    "target": "TO_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_15",
+                    "target": "TO_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_16",
+                    "target": "TO_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_17",
+                    "target": "TO_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_18",
+                    "target": "TO_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_19",
+                    "target": "TO_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_20",
+                    "target": "TO_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "TO_21",
+                    "target": "MI_01",
+                    "cost": 435.18,
+                    "true_cost": 543.98,
+                    "travel_time": 4,
+                    "day_change": 1,
+                    "origin": "TO",
+                    "destination": "MI",
+                    "km": 162.65,
+                    "pure_drive": 3
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_01",
+                    "target": "MI_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_02",
+                    "target": "FE_08",
+                    "cost": 692.61,
+                    "true_cost": 692.61,
+                    "travel_time": 6,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "FE",
+                    "km": 261.74,
+                    "pure_drive": 5
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_029",
+            "quantita_in_pallet": 9,
+            "tipo_di_topologia": "TO-MI-RA",
+            "costo_handling_totale_euro": 229.05,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "TO_12",
+                "MI_22",
+                "RA_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "HOLD",
+                    "source": "TO_12",
+                    "target": "TO_13",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_13",
+                    "target": "TO_14",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_14",
+                    "target": "TO_15",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_15",
+                    "target": "TO_16",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_16",
+                    "target": "TO_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "TO_17",
+                    "target": "TO_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "TO"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "TO_18",
+                    "target": "MI_22",
+                    "cost": 435.18,
+                    "true_cost": 543.98,
+                    "travel_time": 4,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "MI",
+                    "km": 162.65,
+                    "pure_drive": 3
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_22",
+                    "target": "MI_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_23",
+                    "target": "MI_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_00",
+                    "target": "MI_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_01",
+                    "target": "RA_08",
+                    "cost": 810.74,
+                    "true_cost": 810.74,
+                    "travel_time": 7,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "RA",
+                    "km": 340.49,
+                    "pure_drive": 6
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_030",
+            "quantita_in_pallet": 9,
+            "tipo_di_topologia": "TO-MI-PC",
+            "costo_handling_totale_euro": 230.85,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "TO_12",
+                "MI_16",
+                "PC_08"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "MOVE",
+                    "source": "TO_12",
+                    "target": "MI_16",
+                    "cost": 435.18,
+                    "true_cost": 543.98,
+                    "travel_time": 4,
+                    "day_change": 0,
+                    "origin": "TO",
+                    "destination": "MI",
+                    "km": 162.65,
+                    "pure_drive": 3
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_16",
+                    "target": "MI_17",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_17",
+                    "target": "MI_18",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_18",
+                    "target": "MI_19",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_19",
+                    "target": "MI_20",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_20",
+                    "target": "MI_21",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_21",
+                    "target": "MI_22",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_22",
+                    "target": "MI_23",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_23",
+                    "target": "MI_00",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 1,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_00",
+                    "target": "MI_01",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_01",
+                    "target": "MI_02",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_02",
+                    "target": "MI_03",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_03",
+                    "target": "MI_04",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "HOLD",
+                    "source": "MI_04",
+                    "target": "MI_05",
+                    "cost": 0.05,
+                    "travel_time": 1,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "MI"
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_05",
+                    "target": "PC_08",
+                    "cost": 417.23,
+                    "true_cost": 417.23,
+                    "travel_time": 3,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "PC",
+                    "km": 78.15,
+                    "pure_drive": 2
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_031",
+            "quantita_in_pallet": 5,
+            "tipo_di_topologia": "BO-MI",
+            "costo_handling_totale_euro": 50.0,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "BO_12",
+                "MI_18"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "MOVE",
+                    "source": "BO_12",
+                    "target": "MI_18",
+                    "cost": 550.99,
+                    "true_cost": 688.74,
+                    "travel_time": 6,
+                    "day_change": 0,
+                    "origin": "BO",
+                    "destination": "MI",
+                    "km": 259.16,
+                    "pure_drive": 5
+                }
+            ]
+        },
+        {
+            "id_della_merce": "K_032",
+            "quantita_in_pallet": 14,
+            "tipo_di_topologia": "BO-MI-TO",
+            "costo_handling_totale_euro": 210.0,
+            "e_in_ritardo": false,
+            "percorso_riassunto_facile_da_leggere": [
+                "BO_12",
+                "MI_18",
+                "TO_22"
+            ],
+            "sequenza_dettagliata_con_soste": [
+                {
+                    "type": "MOVE",
+                    "source": "BO_12",
+                    "target": "MI_18",
+                    "cost": 550.99,
+                    "true_cost": 688.74,
+                    "travel_time": 6,
+                    "day_change": 0,
+                    "origin": "BO",
+                    "destination": "MI",
+                    "km": 259.16,
+                    "pure_drive": 5
+                },
+                {
+                    "type": "MOVE",
+                    "source": "MI_18",
+                    "target": "TO_22",
+                    "cost": 435.18,
+                    "true_cost": 543.98,
+                    "travel_time": 4,
+                    "day_change": 0,
+                    "origin": "MI",
+                    "destination": "TO",
+                    "km": 162.65,
+                    "pure_drive": 3
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,3190 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_7fdda24be725fdc984134b7bc47db6f1 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-ant-path@1.1.2/dist/leaflet-ant-path.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_7fdda24be725fdc984134b7bc47db6f1" ></div>
+        
+    
+<div style="
+    position: fixed; 
+    bottom: 50px; left: 50px; width: 330px; height: 420px; 
+    border:2px solid grey; z-index:9999; font-size:13px;
+    background-color: white; opacity: 0.95; padding: 10px;
+    box-shadow: 3px 3px 5px rgba(0,0,0,0.3); border-radius: 5px;
+    font-family: Arial, sans-serif;">
+
+    <h4 style="margin-top: 0; margin-bottom: 5px; color: #333;">
+        <b>Rete Logistica - SCENARIO 80</b>
+    </h4>
+    <i style="font-size: 11px; color: #666;">Service Network Design Optimization</i><br>
+    <hr style="margin: 8px 0; border-top: 1px solid #ccc;">
+
+    <b>Nodi Infrastrutturali:</b><br>
+    &nbsp; <i class="fa fa-circle" style="color:red; font-size: 16px;"></i> Hub Principale<br>
+    &nbsp; <i class="fa fa-circle" style="color:#3182bd; font-size: 10px;"></i> Spoke Periferico<br>
+    <i style="font-size: 11px; color: #d73027; margin-left: 10px;">
+        * La grandezza del cerchio è proporzionale<br>
+        &nbsp;&nbsp;al volume di merce smistata/transitata.
+    </i><br><br>
+
+    <b>Linee Camion (Load Factor):</b><br>
+    &nbsp; <span style="background:#d73027; width:20px; height:6px; display:inline-block;"></span> Alta (> 85%)<br>
+    &nbsp; <span style="background:#fdae61; width:20px; height:6px; display:inline-block;"></span> Media (50% - 85%)<br>
+    &nbsp; <span style="background:#1a9850; width:20px; height:6px; display:inline-block;"></span> Bassa (< 50%)<br>
+    <i style="font-size: 11px; color: #555; margin-left: 10px;">
+        * Lo <b>spessore</b> della linea indica il <br>
+        &nbsp;&nbsp;numero di camion su quella tratta.<br>
+        * I <b>trattini animati</b> indicano il verso.
+    </i><br><br>
+
+    <b>Track & Trace Merci (Campione 20%):</b><br>
+    <i style="font-size: 11px; color: #333; margin-left: 10px;">
+        * Usa il menu in alto a destra per esplorare<br>
+        &nbsp;&nbsp;le singole merci. Ogni merce ha un colore<br>
+        &nbsp;&nbsp;univoco e il verso animato.
+    </i><br><br>
+    
+    <b>Allarmi:</b><br>
+    &nbsp; <span style="border-bottom: 2px dashed #4a1486; width:20px; display:inline-block;"></span> Ritardo di Consegna<br>
+</div>
+</body>
+<script>
+    
+    
+            var map_7fdda24be725fdc984134b7bc47db6f1 = L.map(
+                "map_7fdda24be725fdc984134b7bc47db6f1",
+                {
+                    center: [45.1044619625, 10.1802675125],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 8,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_cdca69a3b88c89126d9a491aa523a72b = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_cdca69a3b88c89126d9a491aa523a72b.addTo(map_7fdda24be725fdc984134b7bc47db6f1);
+        
+    
+            var feature_group_69d1e2b77e4a929a211216f1c4668f14 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_1218126fee5e12763d4804cf3680cd50 = L.polyline.antPath(
+              [[45.459432210145785, 9.197571863317988], [44.906129810145785, 8.621062463317987]],
+              {
+  "stroke": true,
+  "color": "#f51010",
+  "weight": 3.6,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+15,
+30,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#f51010",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_69d1e2b77e4a929a211216f1c4668f14);
+        
+    
+            ant_path_1218126fee5e12763d4804cf3680cd50.bindTooltip(
+                `<div>
+                     <b>Merce:</b> K_004<br><b>Pallet:</b> 18<br><b>Topologia:</b> MI-AL<br><b>Costo:</b> 375.30 €
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_1ebcf04e24ff472850e4adc61401ecb8 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_a9bbf6d1aa28572ee15909a847886362 = L.polyline.antPath(
+              [[45.45828421055588, 9.196130542286292], [44.38118421055588, 7.553327142286292]],
+              {
+  "stroke": true,
+  "color": "#f86e1b",
+  "weight": 2.6,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+15,
+30,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#f86e1b",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_1ebcf04e24ff472850e4adc61401ecb8);
+        
+    
+            ant_path_a9bbf6d1aa28572ee15909a847886362.bindTooltip(
+                `<div>
+                     <b>Merce:</b> K_005<br><b>Pallet:</b> 13<br><b>Topologia:</b> MI-CN<br><b>Costo:</b> 269.75 €
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_5fd0666f5474d9683b622063ac48093b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_c5a3e35aa26a6f42568a8134bee400f3 = L.polyline.antPath(
+              [[45.47527892014318, 9.195696257732534], [44.80999962014318, 10.333132057732533]],
+              {
+  "stroke": true,
+  "color": "#ebb40e",
+  "weight": 2,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+15,
+30,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#ebb40e",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_5fd0666f5474d9683b622063ac48093b);
+        
+    
+            ant_path_c5a3e35aa26a6f42568a8134bee400f3.bindTooltip(
+                `<div>
+                     <b>Merce:</b> K_012<br><b>Pallet:</b> 10<br><b>Topologia:</b> MI-PR<br><b>Costo:</b> 208.00 €
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_b97f57ca98f2559b836d0f628805104b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_107672c8ccb16277efdb7ddbcc7002fa = L.polyline.antPath(
+              [[45.47575922890468, 9.194766636364434], [44.50278362890467, 11.347153836364434], [44.427726049212986, 12.200310487748421]],
+              {
+  "stroke": true,
+  "color": "#d8ef35",
+  "weight": 3.0,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+15,
+30,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d8ef35",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_b97f57ca98f2559b836d0f628805104b);
+        
+    
+            ant_path_107672c8ccb16277efdb7ddbcc7002fa.bindTooltip(
+                `<div>
+                     <b>Merce:</b> K_014<br><b>Pallet:</b> 15<br><b>Topologia:</b> MI-BO-RA<br><b>Costo:</b> 383.25 €
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_43e902b31cc8bd8e590df7680417a6b8 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_2b0b534f835b3e60cf6e4617b54fac0d = L.polyline.antPath(
+              [[45.474356845798056, 9.197016038118768], [45.059671145798056, 9.699040638118767]],
+              {
+  "stroke": true,
+  "color": "#6ed605",
+  "weight": 3.0,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+15,
+30,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#6ed605",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_43e902b31cc8bd8e590df7680417a6b8);
+        
+    
+            ant_path_2b0b534f835b3e60cf6e4617b54fac0d.bindTooltip(
+                `<div>
+                     <b>Merce:</b> K_015<br><b>Pallet:</b> 15<br><b>Topologia:</b> MI-PC<br><b>Costo:</b> 312.75 €
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_bd4365a389987d442fed9bd103c21f32 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_32673d97b217292ea62e2e3b256f8cb1 = L.polyline.antPath(
+              [[45.077692954229406, 7.681376072282676], [45.448433654229405, 10.991299072282677]],
+              {
+  "stroke": true,
+  "color": "#27da0d",
+  "weight": 2,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+15,
+30,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#27da0d",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_bd4365a389987d442fed9bd103c21f32);
+        
+    
+            ant_path_32673d97b217292ea62e2e3b256f8cb1.bindTooltip(
+                `<div>
+                     <b>Merce:</b> K_018<br><b>Pallet:</b> 5<br><b>Topologia:</b> TO-VR<br><b>Costo:</b> 50.00 €
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_51e260703ffe672b97fcef3bd1dd99b5 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_8092a4b8e40aa802756627ac6f565f23 = L.polyline.antPath(
+              [[45.077634344640536, 7.684038562879507], [44.503550644640534, 11.344584062879507], [44.84225748259973, 11.610882262001407]],
+              {
+  "stroke": true,
+  "color": "#2ced5c",
+  "weight": 2,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+15,
+30,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#2ced5c",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_51e260703ffe672b97fcef3bd1dd99b5);
+        
+    
+            ant_path_8092a4b8e40aa802756627ac6f565f23.bindTooltip(
+                `<div>
+                     <b>Merce:</b> K_028<br><b>Pallet:</b> 7<br><b>Topologia:</b> TO-BO-FE<br><b>Costo:</b> 178.50 €
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_6b5566997110251fc95e5428712187f9 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_838db420c1b7c6e653b708baf1da04db = L.polyline.antPath(
+              [[45.077692954229406, 7.681376072282676], [45.448433654229405, 10.991299072282677], [44.42540080307531, 12.205884846978833]],
+              {
+  "stroke": true,
+  "color": "#15dc92",
+  "weight": 2,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+15,
+30,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#15dc92",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6b5566997110251fc95e5428712187f9);
+        
+    
+            ant_path_838db420c1b7c6e653b708baf1da04db.bindTooltip(
+                `<div>
+                     <b>Merce:</b> K_029<br><b>Pallet:</b> 9<br><b>Topologia:</b> TO-VR-RA<br><b>Costo:</b> 228.60 €
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_0a9a897137ed2255d7d7a8c5e1ed236f = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_fc6bb959b1ef8e5eac32b345d8e3b10f = L.polyline.antPath(
+              [[45.07742266977116, 7.679932230168385], [45.47631456977116, 9.188090530168386], [45.059671145798056, 9.699040638118767]],
+              {
+  "stroke": true,
+  "color": "#0fdfdf",
+  "weight": 2,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+15,
+30,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#0fdfdf",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_0a9a897137ed2255d7d7a8c5e1ed236f);
+        
+    
+            ant_path_fc6bb959b1ef8e5eac32b345d8e3b10f.bindTooltip(
+                `<div>
+                     <b>Merce:</b> K_030<br><b>Pallet:</b> 9<br><b>Topologia:</b> TO-MI-PC<br><b>Costo:</b> 230.85 €
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_4b42df43820681dbc023b1939d9f2269 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_2faf72f0377c8ce2f6a3718398823ca2 = L.polyline.antPath(
+              [[44.48455917109532, 11.338915563635567], [45.457534771095325, 9.186528363635567], [45.05808753022884, 7.685046169831615]],
+              {
+  "stroke": true,
+  "color": "#0f7ec1",
+  "weight": 2.8,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+15,
+30,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#0f7ec1",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_4b42df43820681dbc023b1939d9f2269);
+        
+    
+            ant_path_2faf72f0377c8ce2f6a3718398823ca2.bindTooltip(
+                `<div>
+                     <b>Merce:</b> K_032<br><b>Pallet:</b> 14<br><b>Topologia:</b> BO-MI-TO<br><b>Costo:</b> 210.00 €
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_721135deb8af83f131ed7d4ee0aa4f50 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_345a4ce0593bf5ecff536b1bf6aae278 = L.polyline.antPath(
+              [[44.48455917109532, 11.338915563635567], [45.457534771095325, 9.186528363635567], [45.43645844693047, 8.619933111354113]],
+              {
+  "stroke": true,
+  "color": "#0b3ccd",
+  "weight": 4.0,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+15,
+30,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#0b3ccd",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_721135deb8af83f131ed7d4ee0aa4f50);
+        
+    
+            ant_path_345a4ce0593bf5ecff536b1bf6aae278.bindTooltip(
+                `<div>
+                     <b>Merce:</b> K_036<br><b>Pallet:</b> 20<br><b>Topologia:</b> BO-MI-NO<br><b>Costo:</b> 512.00 €
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_ca7b521f98128538a1477af5daa00e8a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_49debcac04bab8273fa21075184ba882 = L.polyline.antPath(
+              [[45.44831081444181, 10.990497652662631], [45.55700671444181, 11.54773215266263]],
+              {
+  "stroke": true,
+  "color": "#1b01d2",
+  "weight": 3.0,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+15,
+30,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#1b01d2",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_ca7b521f98128538a1477af5daa00e8a);
+        
+    
+            ant_path_49debcac04bab8273fa21075184ba882.bindTooltip(
+                `<div>
+                     <b>Merce:</b> K_055<br><b>Pallet:</b> 15<br><b>Topologia:</b> VR-VI<br><b>Costo:</b> 313.50 €
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_e28167ba7257a76a28bf36fc18e48148 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_790e4393a05aeb9e8c764df6c75cfacb = L.polyline.antPath(
+              [[44.9034791806044, 8.61250301585877], [45.0578896806044, 7.68085411585877], [44.38759969844053, 7.557652668531467]],
+              {
+  "stroke": true,
+  "color": "#861eed",
+  "weight": 3.2,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+15,
+30,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#861eed",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_e28167ba7257a76a28bf36fc18e48148);
+        
+    
+            ant_path_790e4393a05aeb9e8c764df6c75cfacb.bindTooltip(
+                `<div>
+                     <b>Merce:</b> K_065<br><b>Pallet:</b> 16<br><b>Topologia:</b> AL-TO-CN<br><b>Costo:</b> 570.40 €
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_4ad19601eb56c8250167f90082f99b6a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_91dcee4525de2a333f7efa75175bd873 = L.polyline.antPath(
+              [[44.9034791806044, 8.61250301585877], [45.0578896806044, 7.68085411585877], [45.557115723865124, 11.548416354388213]],
+              {
+  "stroke": true,
+  "color": "#d002ee",
+  "weight": 2,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+15,
+30,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d002ee",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_4ad19601eb56c8250167f90082f99b6a);
+        
+    
+            ant_path_91dcee4525de2a333f7efa75175bd873.bindTooltip(
+                `<div>
+                     <b>Merce:</b> K_070<br><b>Pallet:</b> 6<br><b>Topologia:</b> AL-TO-VI<br><b>Costo:</b> 212.40 €
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_2c7d3a0fb7b7a12c200992d39f5162bd = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_6ab4a46273e70ae2c181f7a9a5582a86 = L.polyline.antPath(
+              [[44.92055938985422, 8.607213736682013], [45.47386178985422, 9.183723136682014], [44.80999962014318, 10.333132057732533]],
+              {
+  "stroke": true,
+  "color": "#c21195",
+  "weight": 4.0,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+15,
+30,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#c21195",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_2c7d3a0fb7b7a12c200992d39f5162bd);
+        
+    
+            ant_path_6ab4a46273e70ae2c181f7a9a5582a86.bindTooltip(
+                `<div>
+                     <b>Merce:</b> K_072<br><b>Pallet:</b> 20<br><b>Topologia:</b> AL-MI-PR<br><b>Costo:</b> 712.00 €
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_c3164d38f0982b15671b04793b1fc75e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_a5044043abd6a1442197701511836698 = L.polyline.antPath(
+              [[44.399113272996, 7.54493095376851], [45.448062072995995, 10.98949905376851]],
+              {
+  "stroke": true,
+  "color": "#f72372",
+  "weight": 3.8,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+15,
+30,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#f72372",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_c3164d38f0982b15671b04793b1fc75e);
+        
+    
+            ant_path_a5044043abd6a1442197701511836698.bindTooltip(
+                `<div>
+                     <b>Merce:</b> K_079<br><b>Pallet:</b> 19<br><b>Topologia:</b> CN-VR<br><b>Costo:</b> 380.00 €
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_a92ac44e28e5d909ce25c5ceea70e711 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_2ddb4ccebff8ba66d4109c7c32ad6399 = L.polyline.antPath(
+              [[45.45164883054089, 9.19041316503491], [45.423497630540886, 10.99217786503491]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_a92ac44e28e5d909ce25c5ceea70e711);
+        
+    
+            ant_path_2ddb4ccebff8ba66d4109c7c32ad6399.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> MI &#10142; VR<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 31<br><b>Load Factor:</b> 93.9%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_34b08b487d12eb53a3c63d38cd4bfb81 = L.polyline.antPath(
+              [[45.48114835465674, 9.186812045252578], [45.082256454656736, 7.678653745252578]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_a92ac44e28e5d909ce25c5ceea70e711);
+        
+    
+            ant_path_34b08b487d12eb53a3c63d38cd4bfb81.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> MI &#10142; TO<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 30<br><b>Load Factor:</b> 90.9%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_6e73ad45af8e13fed746aaff3e3e80d1 = L.polyline.antPath(
+              [[45.45297865664299, 9.184468795453348], [44.480003056642985, 11.336855995453348]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 5.0,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_a92ac44e28e5d909ce25c5ceea70e711);
+        
+    
+            ant_path_6e73ad45af8e13fed746aaff3e3e80d1.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> MI &#10142; BO<br><b>Camion Attivi:</b> 2<br><b>Pallet Trasportati:</b> 66<br><b>Load Factor:</b> 100.0%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_656f0b9e6991d38ca5f6abfce192137c = L.polyline.antPath(
+              [[45.05325374534326, 7.686324654747422], [45.452145645343265, 9.194482954747423]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_a92ac44e28e5d909ce25c5ceea70e711);
+        
+    
+            ant_path_656f0b9e6991d38ca5f6abfce192137c.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> TO &#10142; MI<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 33<br><b>Load Factor:</b> 100.0%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_624df00f2a10d3b83767cf35ce60d36b = L.polyline.antPath(
+              [[45.05293623303919, 7.68016515568074], [44.47885253303919, 11.34071065568074]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_a92ac44e28e5d909ce25c5ceea70e711);
+        
+    
+            ant_path_624df00f2a10d3b83767cf35ce60d36b.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> TO &#10142; BO<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 31<br><b>Load Factor:</b> 93.9%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_434af101497927bc426c9503851cbe38 = L.polyline.antPath(
+              [[45.05284831865589, 7.6841588915759855], [45.42358901865589, 10.994081891575986]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_a92ac44e28e5d909ce25c5ceea70e711);
+        
+    
+            ant_path_434af101497927bc426c9503851cbe38.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> TO &#10142; VR<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 29<br><b>Load Factor:</b> 87.9%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_2d2e77a651cb6f270cd2176be3f14d03 = L.polyline.antPath(
+              [[44.50733974335701, 11.349213404546653], [45.48031534335701, 9.196826204546653]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 5.0,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_a92ac44e28e5d909ce25c5ceea70e711);
+        
+    
+            ant_path_2d2e77a651cb6f270cd2176be3f14d03.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> BO &#10142; MI<br><b>Camion Attivi:</b> 2<br><b>Pallet Trasportati:</b> 66<br><b>Load Factor:</b> 100.0%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_bca9a55030f658ee34cb9ecab5d4e7db = L.polyline.antPath(
+              [[44.498890113240044, 11.35709759558086], [45.443714513240046, 11.00647509558086]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_a92ac44e28e5d909ce25c5ceea70e711);
+        
+    
+            ant_path_bca9a55030f658ee34cb9ecab5d4e7db.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> BO &#10142; VR<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 24<br><b>Load Factor:</b> 72.7%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_05aecdac798492b6dabc90c8f0108a1f = L.polyline.antPath(
+              [[45.45349396945911, 10.992646534965091], [45.481645169459114, 9.190881834965092]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_a92ac44e28e5d909ce25c5ceea70e711);
+        
+    
+            ant_path_05aecdac798492b6dabc90c8f0108a1f.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> VR &#10142; MI<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 30<br><b>Load Factor:</b> 90.9%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_92672433a4b36ad0e2437255a94fb9c9 = L.polyline.antPath(
+              [[45.45340258134411, 10.990742508424015], [45.08266188134411, 7.6808195084240145]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_a92ac44e28e5d909ce25c5ceea70e711);
+        
+    
+            ant_path_92672433a4b36ad0e2437255a94fb9c9.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> VR &#10142; TO<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 31<br><b>Load Factor:</b> 93.9%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_0b5d815d10536032df512d6864a01edf = L.polyline.antPath(
+              [[45.43327708675995, 10.97834930441914], [44.48845268675995, 11.32897180441914]],
+              {
+  "stroke": true,
+  "color": "#1a9850",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#1a9850",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_a92ac44e28e5d909ce25c5ceea70e711);
+        
+    
+            ant_path_0b5d815d10536032df512d6864a01edf.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> VR &#10142; BO<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 16<br><b>Load Factor:</b> 48.5%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_a92ac44e28e5d909ce25c5ceea70e711.addTo(map_7fdda24be725fdc984134b7bc47db6f1);
+        
+    
+            var feature_group_6e40a36713d5aa2470beae767c4b1716 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_6a2549ae0de45499560e2c36f53ad2ff = L.polyline.antPath(
+              [[45.47919118416618, 9.182422936570562], [44.40209118416618, 7.539619536570561]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_6a2549ae0de45499560e2c36f53ad2ff.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> MI &#10142; CN<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 26<br><b>Load Factor:</b> 78.8%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_6c688409de8d293c7b20859066c1dcc2 = L.polyline.antPath(
+              [[45.453699119785234, 9.183074363401202], [44.78841981978523, 10.3205101634012]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_6c688409de8d293c7b20859066c1dcc2.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> MI &#10142; PR<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 30<br><b>Load Factor:</b> 90.9%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_589d93b9b629c96e41c11dec0a96d1e7 = L.polyline.antPath(
+              [[45.47746918478133, 9.180260955023021], [44.92416678478133, 8.60375155502302]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_589d93b9b629c96e41c11dec0a96d1e7.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> MI &#10142; AL<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 24<br><b>Load Factor:</b> 72.7%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_1f869ddf61272d2dac42925d6e67f49d = L.polyline.antPath(
+              [[45.451684842444934, 9.191712319842702], [45.52497624244493, 10.2215555198427]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_1f869ddf61272d2dac42925d6e67f49d.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> MI &#10142; BS<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 29<br><b>Load Factor:</b> 87.9%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_f1fee2aab49339eed2cf0a1beb5bff22 = L.polyline.antPath(
+              [[45.45508223130292, 9.18109469282185], [45.04039653130292, 9.683119292821848]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_f1fee2aab49339eed2cf0a1beb5bff22.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> MI &#10142; PC<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 24<br><b>Load Factor:</b> 72.7%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_399dced95b9bbe4fa287a03a65f59f35 = L.polyline.antPath(
+              [[45.4816376296043, 9.19011738296883], [45.4614428296043, 8.61904958296883]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_399dced95b9bbe4fa287a03a65f59f35.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> MI &#10142; NO<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 28<br><b>Load Factor:</b> 84.8%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_fdd384e44c2c1d78d03b936ec126398b = L.polyline.antPath(
+              [[45.46850319917739, 9.175762792256352], [45.18826769917739, 9.140815992256352]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 5.0,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_fdd384e44c2c1d78d03b936ec126398b.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> MI &#10142; PV<br><b>Camion Attivi:</b> 2<br><b>Pallet Trasportati:</b> 48<br><b>Load Factor:</b> 72.7%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_83a018af6f58cc5a29ce8c7b0f9d1cd4 = L.polyline.antPath(
+              [[45.05286906420231, 7.684334718417681], [45.53230566420231, 11.55149221841768]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_83a018af6f58cc5a29ce8c7b0f9d1cd4.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> TO &#10142; VI<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 25<br><b>Load Factor:</b> 75.8%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_3b1b3ed17bb04c5ac9f7e0b2c611a472 = L.polyline.antPath(
+              [[45.0529569709066, 7.680036573788155], [44.8985464709066, 8.611685473788155]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_3b1b3ed17bb04c5ac9f7e0b2c611a472.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> TO &#10142; AL<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 24<br><b>Load Factor:</b> 72.7%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_72008a56302b9b3e92456f4fb9773f86 = L.polyline.antPath(
+              [[45.07067605233921, 7.6677763472028], [44.39246795233921, 7.5331312472028]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_72008a56302b9b3e92456f4fb9773f86.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> TO &#10142; CN<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 33<br><b>Load Factor:</b> 100.0%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_c531d10ea69b5fa6ef8cf8da1a4532f2 = L.polyline.antPath(
+              [[45.05384779564387, 7.688109421129638], [45.43254489564387, 8.625199921129637]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_c531d10ea69b5fa6ef8cf8da1a4532f2.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> TO &#10142; NO<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 29<br><b>Load Factor:</b> 87.9%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_9876105f349f388235f4339e9ccafd41 = L.polyline.antPath(
+              [[44.5084971036693, 11.345314724278365], [44.928170303669305, 8.616418124278365]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_9876105f349f388235f4339e9ccafd41.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> BO &#10142; AL<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 20<br><b>Load Factor:</b> 60.6%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_bf4d4cc35d7932acea3d7fceb447cf72 = L.polyline.antPath(
+              [[44.48453806768038, 11.354933533587351], [45.65775606768039, 12.25547473358735]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_bf4d4cc35d7932acea3d7fceb447cf72.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> BO &#10142; TV<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 25<br><b>Load Factor:</b> 75.8%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_f696a413a8cca931ab99764282043a5f = L.polyline.antPath(
+              [[44.50788040898344, 11.347841368670549], [45.066170308983445, 9.697478768670548]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_f696a413a8cca931ab99764282043a5f.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> BO &#10142; PC<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 18<br><b>Load Factor:</b> 54.5%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_324d4004c23d2617363d4a259aefe2a4 = L.polyline.antPath(
+              [[44.48601364567209, 11.355932715299007], [45.40030964567209, 11.898764615299006]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_324d4004c23d2617363d4a259aefe2a4.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> BO &#10142; PD<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 30<br><b>Load Factor:</b> 90.9%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_a109db7892e451aaed852914a566d356 = L.polyline.antPath(
+              [[44.4907846530876, 11.35775430231337], [45.544304953087604, 11.56436630231337]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_a109db7892e451aaed852914a566d356.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> BO &#10142; VI<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 20<br><b>Load Factor:</b> 60.6%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_7ece57e61744fc6745b81548f6baecfb = L.polyline.antPath(
+              [[44.508026234970515, 11.347386563160677], [44.81572253497052, 10.332435163160676]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_7ece57e61744fc6745b81548f6baecfb.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> BO &#10142; PR<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 21<br><b>Load Factor:</b> 63.6%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_c8b8228dee9410cc2278d3450935c69f = L.polyline.antPath(
+              [[44.47872997618052, 11.341710368377367], [44.40282367618052, 12.198103268377366]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 5.0,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_c8b8228dee9410cc2278d3450935c69f.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> BO &#10142; RA<br><b>Camion Attivi:</b> 2<br><b>Pallet Trasportati:</b> 52<br><b>Load Factor:</b> 78.8%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_e1df9e1fe847aa7600f53f27f9d62af1 = L.polyline.antPath(
+              [[44.48426387610041, 11.354717956997888], [44.82657827610041, 11.630354356997888]],
+              {
+  "stroke": true,
+  "color": "#1a9850",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#1a9850",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_e1df9e1fe847aa7600f53f27f9d62af1.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> BO &#10142; FE<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 12<br><b>Load Factor:</b> 36.4%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_17039c69b51741f65f96af45d709b21a = L.polyline.antPath(
+              [[45.45335648825246, 10.990372605760165], [45.20127218825246, 9.153661105760165]],
+              {
+  "stroke": true,
+  "color": "#1a9850",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#1a9850",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_17039c69b51741f65f96af45d709b21a.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> VR &#10142; PV<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 13<br><b>Load Factor:</b> 39.4%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_992c592927263ee3244a81aa368b85a8 = L.polyline.antPath(
+              [[45.42704224538703, 10.982726329531749], [44.40631154538703, 12.189741729531749]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_992c592927263ee3244a81aa368b85a8.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> VR &#10142; RA<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 28<br><b>Load Factor:</b> 84.8%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_d0348f0ae4000a942301ca995b126f87 = L.polyline.antPath(
+              [[45.423739642446094, 10.995105861865273], [45.6521332424461, 12.246269561865272]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_d0348f0ae4000a942301ca995b126f87.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> VR &#10142; TV<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 29<br><b>Load Factor:</b> 87.9%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_3af1a7c38bef777200291dab83b08adf = L.polyline.antPath(
+              [[45.45287346673582, 10.988136372684297], [45.06633896673582, 9.688396272684296]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_3af1a7c38bef777200291dab83b08adf.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> VR &#10142; PC<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 27<br><b>Load Factor:</b> 81.8%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_f2117f1543077c69c1660ccabf945997 = L.polyline.antPath(
+              [[45.453367928267795, 10.994366631064583], [45.554810528267794, 10.222445131064582]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_f2117f1543077c69c1660ccabf945997.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> VR &#10142; BS<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 26<br><b>Load Factor:</b> 78.8%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_be05768d2b7ac70ea56ce037dcfd56de = L.polyline.antPath(
+              [[45.42350454871935, 10.991899964663093], [45.39297614871935, 11.885354364663092]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 5.0,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_be05768d2b7ac70ea56ce037dcfd56de.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> VR &#10142; PD<br><b>Camion Attivi:</b> 2<br><b>Pallet Trasportati:</b> 42<br><b>Load Factor:</b> 63.6%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_5c25155e2e4635db66b59d9303de24bd = L.polyline.antPath(
+              [[45.44932171829838, 10.982029546533917], [44.81219361829838, 10.317700646533916]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_5c25155e2e4635db66b59d9303de24bd.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> VR &#10142; PR<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 17<br><b>Load Factor:</b> 51.5%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_1df403c1ab64a60813abced896f8feb4 = L.polyline.antPath(
+              [[45.427686219078446, 10.982012538452604], [44.82517621907845, 11.608271438452604]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_1df403c1ab64a60813abced896f8feb4.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> VR &#10142; FE<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 28<br><b>Load Factor:</b> 84.8%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_3be9f8998d2a4a7a68794679a7659b07 = L.polyline.antPath(
+              [[45.42377327833728, 10.995284021006055], [45.53246917833728, 11.552518521006055]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_3be9f8998d2a4a7a68794679a7659b07.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> VR &#10142; VI<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 30<br><b>Load Factor:</b> 90.9%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_0e9d2260ade118153670993b41b34834 = L.polyline.antPath(
+              [[44.90252241521868, 8.62452464497698], [45.455824815218676, 9.20103404497698]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 5.0,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_0e9d2260ade118153670993b41b34834.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> AL &#10142; MI<br><b>Camion Attivi:</b> 2<br><b>Pallet Trasportati:</b> 63<br><b>Load Factor:</b> 95.5%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_7405ff24aa7347d36a01bae19f4cbebd = L.polyline.antPath(
+              [[44.8985188963307, 8.611858075721635], [44.478845696330694, 11.340754675721636]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_7405ff24aa7347d36a01bae19f4cbebd.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> AL &#10142; BO<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 31<br><b>Load Factor:</b> 93.9%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_08f336e784acd9cd59ba0db632e9b233 = L.polyline.antPath(
+              [[44.898697432828406, 8.617372368672717], [45.4238486328284, 10.995646468672717]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 5.0,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_08f336e784acd9cd59ba0db632e9b233.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> AL &#10142; VR<br><b>Camion Attivi:</b> 2<br><b>Pallet Trasportati:</b> 60<br><b>Load Factor:</b> 90.9%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_b6bd910a3520088a9452bb11ad1cf4a0 = L.polyline.antPath(
+              [[44.9281427290934, 8.616590726211845], [45.0825532290934, 7.684941826211845]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_b6bd910a3520088a9452bb11ad1cf4a0.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> AL &#10142; TO<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 32<br><b>Load Factor:</b> 97.0%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_cd1f41abc7244ffef07e5e4145bba019 = L.polyline.antPath(
+              [[44.37700281583382, 7.556068663429438], [45.45410281583382, 9.19887206342944]],
+              {
+  "stroke": true,
+  "color": "#d73027",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d73027",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_cd1f41abc7244ffef07e5e4145bba019.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> CN &#10142; MI<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 32<br><b>Load Factor:</b> 97.0%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_d589e73a68196810f20d67596ecf12ea = L.polyline.antPath(
+              [[44.38662604766079, 7.5625569527972], [45.06483414766079, 7.6972020527972]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_d589e73a68196810f20d67596ecf12ea.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> CN &#10142; TO<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 19<br><b>Load Factor:</b> 57.6%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_38a693521395240d6a7e4d861c0ede79 = L.polyline.antPath(
+              [[44.375197590506005, 7.552213819347235], [45.424146390506, 10.996781919347235]],
+              {
+  "stroke": true,
+  "color": "#fdae61",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#fdae61",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_6e40a36713d5aa2470beae767c4b1716);
+        
+    
+            ant_path_38a693521395240d6a7e4d861c0ede79.bindTooltip(
+                `<div>
+                     <b>Tratta:</b> CN &#10142; VR<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 19<br><b>Load Factor:</b> 57.6%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_4c333382bd62fca15894833ffb596c24 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_f6c52b0841319dafb3e3c4c52208d91c = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_ef2d2c0b388a625c2389a2a5f00d478b = L.polyline.antPath(
+              [[44.48426387610041, 11.354717956997888], [44.82657827610041, 11.630354356997888]],
+              {
+  "stroke": true,
+  "color": "#1a9850",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#1a9850",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f6c52b0841319dafb3e3c4c52208d91c);
+        
+    
+            ant_path_ef2d2c0b388a625c2389a2a5f00d478b.bindTooltip(
+                `<div>
+                     <b>INEFFICIENZA</b><br><b>Tratta:</b> BO &#10142; FE<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 12<br><b>Load Factor:</b> 36.4%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_26fcf02729c6294d08e4f2e0f33fc0d3 = L.polyline.antPath(
+              [[45.45335648825246, 10.990372605760165], [45.20127218825246, 9.153661105760165]],
+              {
+  "stroke": true,
+  "color": "#1a9850",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#1a9850",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f6c52b0841319dafb3e3c4c52208d91c);
+        
+    
+            ant_path_26fcf02729c6294d08e4f2e0f33fc0d3.bindTooltip(
+                `<div>
+                     <b>INEFFICIENZA</b><br><b>Tratta:</b> VR &#10142; PV<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 13<br><b>Load Factor:</b> 39.4%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_0b427d0cda0d3f7756d651665508d75b = L.polyline.antPath(
+              [[45.43327708675995, 10.97834930441914], [44.48845268675995, 11.32897180441914]],
+              {
+  "stroke": true,
+  "color": "#1a9850",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#1a9850",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f6c52b0841319dafb3e3c4c52208d91c);
+        
+    
+            ant_path_0b427d0cda0d3f7756d651665508d75b.bindTooltip(
+                `<div>
+                     <b>INEFFICIENZA</b><br><b>Tratta:</b> VR &#10142; BO<br><b>Camion Attivi:</b> 1<br><b>Pallet Trasportati:</b> 16<br><b>Load Factor:</b> 48.5%
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_844dcebbce17ec5583517fc96139c079 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_6260fbb8fe992f4fc23091595f87a4b2 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_babb42c62fadf2a3e89918ed0f3faa69 = L.circleMarker(
+                [45.466647, 9.1906475],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 25.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6260fbb8fe992f4fc23091595f87a4b2);
+        
+    
+            circle_marker_babb42c62fadf2a3e89918ed0f3faa69.bindTooltip(
+                `<div>
+                     HUB: Milano<br>Traffico Tot: 397 pallet
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bc8de9425f9c58ee1bed8a4b53891396 = L.circleMarker(
+                [45.0677551, 7.6824892],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.730478589420656, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6260fbb8fe992f4fc23091595f87a4b2);
+        
+    
+            circle_marker_bc8de9425f9c58ee1bed8a4b53891396.bindTooltip(
+                `<div>
+                     HUB: Torino<br>Traffico Tot: 266 pallet
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d2f2e056c54596f62282a3f44d4104c1 = L.circleMarker(
+                [44.4936714, 11.3430347],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 22.98992443324937, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6260fbb8fe992f4fc23091595f87a4b2);
+        
+    
+            circle_marker_d2f2e056c54596f62282a3f44d4104c1.bindTooltip(
+                `<div>
+                     HUB: Bologna<br>Traffico Tot: 355 pallet
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8a885dc2ab6f11c2ac3ad89fb9a23305 = L.circleMarker(
+                [45.4384958, 10.9924122],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.851385390428213, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6260fbb8fe992f4fc23091595f87a4b2);
+        
+    
+            circle_marker_8a885dc2ab6f11c2ac3ad89fb9a23305.bindTooltip(
+                `<div>
+                     HUB: Verona<br>Traffico Tot: 373 pallet
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_6260fbb8fe992f4fc23091595f87a4b2.addTo(map_7fdda24be725fdc984134b7bc47db6f1);
+        
+    
+            var feature_group_844b477f9f0d0384a9a9476ba327c8b5 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_f28c6c4928fb13cd52c4bc9138259c40 = L.circleMarker(
+                [44.9133446, 8.6141381],
+                {"bubblingMouseEvents": true, "color": "#3182bd", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_844b477f9f0d0384a9a9476ba327c8b5);
+        
+    
+            circle_marker_f28c6c4928fb13cd52c4bc9138259c40.bindTooltip(
+                `<div>
+                     Spoke: Alessandria<br>Traffico Tot: 254 pallet
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4a23eeb0a15a727451fa0c09d7ddee7c = L.circleMarker(
+                [44.389547, 7.5478441],
+                {"bubblingMouseEvents": true, "color": "#3182bd", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_844b477f9f0d0384a9a9476ba327c8b5);
+        
+    
+            circle_marker_4a23eeb0a15a727451fa0c09d7ddee7c.bindTooltip(
+                `<div>
+                     Spoke: Cuneo<br>Traffico Tot: 129 pallet
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5be491577954332bbfadc96f88fc597c = L.circleMarker(
+                [45.4464522, 8.6195797],
+                {"bubblingMouseEvents": true, "color": "#3182bd", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_844b477f9f0d0384a9a9476ba327c8b5);
+        
+    
+            circle_marker_5be491577954332bbfadc96f88fc597c.bindTooltip(
+                `<div>
+                     Spoke: Novara<br>Traffico Tot: 57 pallet
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4b335f88c3d17f5996029d2009f9c845 = L.circleMarker(
+                [45.5399384, 10.2204907],
+                {"bubblingMouseEvents": true, "color": "#3182bd", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_844b477f9f0d0384a9a9476ba327c8b5);
+        
+    
+            circle_marker_4b335f88c3d17f5996029d2009f9c845.bindTooltip(
+                `<div>
+                     Spoke: Brescia<br>Traffico Tot: 55 pallet
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f7635ff06359f8d770ab512ea7c09bbc = L.circleMarker(
+                [45.1864115, 9.1557007],
+                {"bubblingMouseEvents": true, "color": "#3182bd", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_844b477f9f0d0384a9a9476ba327c8b5);
+        
+    
+            circle_marker_f7635ff06359f8d770ab512ea7c09bbc.bindTooltip(
+                `<div>
+                     Spoke: Pavia<br>Traffico Tot: 61 pallet
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0c4d4ee0cba05cd055685bf7ed6f97f7 = L.circleMarker(
+                [45.4079674, 11.8858666],
+                {"bubblingMouseEvents": true, "color": "#3182bd", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_844b477f9f0d0384a9a9476ba327c8b5);
+        
+    
+            circle_marker_0c4d4ee0cba05cd055685bf7ed6f97f7.bindTooltip(
+                `<div>
+                     Spoke: Padova<br>Traffico Tot: 72 pallet
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_efd4dd0aca4db7344e42c05ac3034fe9 = L.circleMarker(
+                [45.5471917, 11.5496467],
+                {"bubblingMouseEvents": true, "color": "#3182bd", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_844b477f9f0d0384a9a9476ba327c8b5);
+        
+    
+            circle_marker_efd4dd0aca4db7344e42c05ac3034fe9.bindTooltip(
+                `<div>
+                     Spoke: Vicenza<br>Traffico Tot: 75 pallet
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_04dc31673d851aedd0273fc50b8ddb11 = L.circleMarker(
+                [45.6668894, 12.2435759],
+                {"bubblingMouseEvents": true, "color": "#3182bd", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_844b477f9f0d0384a9a9476ba327c8b5);
+        
+    
+            circle_marker_04dc31673d851aedd0273fc50b8ddb11.bindTooltip(
+                `<div>
+                     Spoke: Treviso<br>Traffico Tot: 54 pallet
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_01854d416b9813a9eeda3bd8527552fa = L.circleMarker(
+                [44.8013677, 10.3280833],
+                {"bubblingMouseEvents": true, "color": "#3182bd", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_844b477f9f0d0384a9a9476ba327c8b5);
+        
+    
+            circle_marker_01854d416b9813a9eeda3bd8527552fa.bindTooltip(
+                `<div>
+                     Spoke: Parma<br>Traffico Tot: 68 pallet
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_50f5b46277761908d728fe500e3a72fb = L.circleMarker(
+                [44.8359858, 11.6186711],
+                {"bubblingMouseEvents": true, "color": "#3182bd", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_844b477f9f0d0384a9a9476ba327c8b5);
+        
+    
+            circle_marker_50f5b46277761908d728fe500e3a72fb.bindTooltip(
+                `<div>
+                     Spoke: Ferrara<br>Traffico Tot: 40 pallet
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_15de1d508890c927ca0ea733e705e64f = L.circleMarker(
+                [44.4177651, 12.1994276],
+                {"bubblingMouseEvents": true, "color": "#3182bd", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_844b477f9f0d0384a9a9476ba327c8b5);
+        
+    
+            circle_marker_15de1d508890c927ca0ea733e705e64f.bindTooltip(
+                `<div>
+                     Spoke: Ravenna<br>Traffico Tot: 80 pallet
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_156cc9986d8c49294ed683834074fdcb = L.circleMarker(
+                [45.0519613, 9.6926721],
+                {"bubblingMouseEvents": true, "color": "#3182bd", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_844b477f9f0d0384a9a9476ba327c8b5);
+        
+    
+            circle_marker_156cc9986d8c49294ed683834074fdcb.bindTooltip(
+                `<div>
+                     Spoke: Piacenza<br>Traffico Tot: 69 pallet
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_844b477f9f0d0384a9a9476ba327c8b5.addTo(map_7fdda24be725fdc984134b7bc47db6f1);
+        
+    
+            var layer_control_121343a8ccb25b21399ed84b92a2d970_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_cdca69a3b88c89126d9a491aa523a72b,
+                },
+                overlays :  {
+                    "\u003cspan style=\u0027color:#f51010;\u0027\u003e\ud83d\udce6 Merce K_004 (18 PLT)\u003c/span\u003e" : feature_group_69d1e2b77e4a929a211216f1c4668f14,
+                    "\u003cspan style=\u0027color:#f86e1b;\u0027\u003e\ud83d\udce6 Merce K_005 (13 PLT)\u003c/span\u003e" : feature_group_1ebcf04e24ff472850e4adc61401ecb8,
+                    "\u003cspan style=\u0027color:#ebb40e;\u0027\u003e\ud83d\udce6 Merce K_012 (10 PLT)\u003c/span\u003e" : feature_group_5fd0666f5474d9683b622063ac48093b,
+                    "\u003cspan style=\u0027color:#d8ef35;\u0027\u003e\ud83d\udce6 Merce K_014 (15 PLT)\u003c/span\u003e" : feature_group_b97f57ca98f2559b836d0f628805104b,
+                    "\u003cspan style=\u0027color:#6ed605;\u0027\u003e\ud83d\udce6 Merce K_015 (15 PLT)\u003c/span\u003e" : feature_group_43e902b31cc8bd8e590df7680417a6b8,
+                    "\u003cspan style=\u0027color:#27da0d;\u0027\u003e\ud83d\udce6 Merce K_018 (5 PLT)\u003c/span\u003e" : feature_group_bd4365a389987d442fed9bd103c21f32,
+                    "\u003cspan style=\u0027color:#2ced5c;\u0027\u003e\ud83d\udce6 Merce K_028 (7 PLT)\u003c/span\u003e" : feature_group_51e260703ffe672b97fcef3bd1dd99b5,
+                    "\u003cspan style=\u0027color:#15dc92;\u0027\u003e\ud83d\udce6 Merce K_029 (9 PLT)\u003c/span\u003e" : feature_group_6b5566997110251fc95e5428712187f9,
+                    "\u003cspan style=\u0027color:#0fdfdf;\u0027\u003e\ud83d\udce6 Merce K_030 (9 PLT)\u003c/span\u003e" : feature_group_0a9a897137ed2255d7d7a8c5e1ed236f,
+                    "\u003cspan style=\u0027color:#0f7ec1;\u0027\u003e\ud83d\udce6 Merce K_032 (14 PLT)\u003c/span\u003e" : feature_group_4b42df43820681dbc023b1939d9f2269,
+                    "\u003cspan style=\u0027color:#0b3ccd;\u0027\u003e\ud83d\udce6 Merce K_036 (20 PLT)\u003c/span\u003e" : feature_group_721135deb8af83f131ed7d4ee0aa4f50,
+                    "\u003cspan style=\u0027color:#1b01d2;\u0027\u003e\ud83d\udce6 Merce K_055 (15 PLT)\u003c/span\u003e" : feature_group_ca7b521f98128538a1477af5daa00e8a,
+                    "\u003cspan style=\u0027color:#861eed;\u0027\u003e\ud83d\udce6 Merce K_065 (16 PLT)\u003c/span\u003e" : feature_group_e28167ba7257a76a28bf36fc18e48148,
+                    "\u003cspan style=\u0027color:#d002ee;\u0027\u003e\ud83d\udce6 Merce K_070 (6 PLT)\u003c/span\u003e" : feature_group_4ad19601eb56c8250167f90082f99b6a,
+                    "\u003cspan style=\u0027color:#c21195;\u0027\u003e\ud83d\udce6 Merce K_072 (20 PLT)\u003c/span\u003e" : feature_group_2c7d3a0fb7b7a12c200992d39f5162bd,
+                    "\u003cspan style=\u0027color:#f72372;\u0027\u003e\ud83d\udce6 Merce K_079 (19 PLT)\u003c/span\u003e" : feature_group_c3164d38f0982b15671b04793b1fc75e,
+                    "Tratte: HUB \u2194 HUB (Primaria)" : feature_group_a92ac44e28e5d909ce25c5ceea70e711,
+                    "Tratte: HUB \u2194 SPOKE (Secondaria)" : feature_group_6e40a36713d5aa2470beae767c4b1716,
+                    "Tratte: SPOKE \u2194 SPOKE (Anomale)" : feature_group_4c333382bd62fca15894833ffb596c24,
+                    "Inefficienze: Tratte \u003c 50% Saturazione" : feature_group_f6c52b0841319dafb3e3c4c52208d91c,
+                    "Allarmi: Spedizioni in Ritardo" : feature_group_844dcebbce17ec5583517fc96139c079,
+                    "Nodi: HUB (Dimensioni = Traffico)" : feature_group_6260fbb8fe992f4fc23091595f87a4b2,
+                    "Nodi: SPOKE" : feature_group_844b477f9f0d0384a9a9476ba327c8b5,
+                },
+            };
+            let layer_control_121343a8ccb25b21399ed84b92a2d970 = L.control.layers(
+                layer_control_121343a8ccb25b21399ed84b92a2d970_layers.base_layers,
+                layer_control_121343a8ccb25b21399ed84b92a2d970_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_7fdda24be725fdc984134b7bc47db6f1);
+
+        
+</script>
+</html>
