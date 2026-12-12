@@ -18,12 +18,7 @@
 # 1. Finestra Temporale: Release Time <= Arrivo <= Due Date (+ Tolleranza).
 # 2. Topologia: Numero massimo di hub intermedi visitabili (max_hubs).
 # 3. K-Shortest: Seleziona solo i migliori 's' percorsi basati su costo e tempo.
-#
-# IMPLEMENTAZIONI CHIAVE (Paper O'Kelly):
-# 1. CUTOFF COSTO: Scarta percorsi che costano > 20% rispetto al Best Path.
-# 2. NO SPOKE TRANSIT: Uno Spoke non può mai essere un nodo intermedio.
-# 3. O'KELLY TOPOLOGY: Classifica i percorsi in Diretti, 1-Stop, 2-Stop.
-# 4. HANDLING AWARENESS: Penalizza i troppi stop se non giustificati dal costo.
+
 # ---------------------------------------------------------------------------
 import json
 import os
