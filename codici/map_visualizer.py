@@ -25,7 +25,6 @@ il verso di marcia. Il colore (Verde, Arancione, Rosso) indica la saturazione.
 
 # ---------------------------------------------------------------------------
 # NOME FILE: map_visualizer.py
-# AUTORE: Angelica Budetti
 # DATA: Febbraio 2026
 # DESCRIZIONE:
 # Generatore di Mappe Geografiche Interattive per Service Network Design.
