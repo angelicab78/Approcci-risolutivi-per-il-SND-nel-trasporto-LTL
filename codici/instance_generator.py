@@ -1,6 +1,5 @@
 # ---------------------------------------------------------------------------
 # NOME FILE: instance_generator.py
-# AUTORE: A. Budetti
 # DATA: Gennaio 2026
 #
 # DESCRIZIONE:
