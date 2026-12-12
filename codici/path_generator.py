@@ -1,6 +1,5 @@
 # ---------------------------------------------------------------------------
 # NOME FILE: path_generator.py
-# AUTORE: Angelica Budetti
 # DATA: Febbraio 2026
 #
 # DESCRIZIONE:
