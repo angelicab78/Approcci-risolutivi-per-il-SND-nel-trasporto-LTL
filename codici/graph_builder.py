@@ -1,6 +1,5 @@
 # ---------------------------------------------------------------------------
 # NOME FILE: graph_builder.py
-# AUTORE: Angelica Budetti
 # DATA: Gennaio 2026
 #
 # DESCRIZIONE:
