@@ -1,6 +1,5 @@
 # ---------------------------------------------------------------------------
 # NOME FILE: solver_kpi.py
-# AUTORE: Angelica Budetti
 # DATA: Febbraio 2026
 #
 # DESCRIZIONE:
